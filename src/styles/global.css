@@ -4,13 +4,18 @@
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --color-ink-950: #050d1a;
-  --color-ink-900: #0b1b33;
-  --color-ink-800: #12284a;
-  --color-ink-700: #1c3a66;
-  --color-brand-400: #fbbf24;
-  --color-brand-500: #f59e0b;
-  --color-brand-600: #d97706;
+  /* Charcoal hangat — mengikuti abu-abu gelap pada logo */
+  --color-ink-950: #121110;
+  --color-ink-900: #1c1a18;
+  --color-ink-800: #292624;
+  --color-ink-700: #3d3936;
+  /* Oranye — warna utama logo */
+  --color-brand-50: #fff6eb;
+  --color-brand-100: #ffe8cc;
+  --color-brand-400: #ffa633;
+  --color-brand-500: #f88f00;
+  --color-brand-600: #dc7600;
+  --color-brand-700: #b45e00;
 }
 
 html {
@@ -53,7 +58,7 @@ body {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
 }
 .btn-primary {
-  @apply bg-brand-500 text-ink-950 shadow-lg shadow-brand-500/20 hover:bg-brand-400;
+  @apply bg-brand-500 text-white shadow-lg shadow-brand-500/25 hover:bg-brand-600;
 }
 .btn-ghost {
   @apply border border-white/20 text-white hover:bg-white/10;

@@ -14,8 +14,8 @@ Data di sana masih **dummy**, jadi ganti dengan data asli.
 
 | Yang diganti | Lokasi |
 |---|---|
-| Logo | `src/components/Logo.astro` (logo sementara berupa SVG), `public/favicon.svg` |
-| Gambar preview saat link dibagikan (WhatsApp/sosmed) | `public/og-image.svg` (disarankan diganti PNG/JPG 1200×630) |
+| Logo | `public/brand/logo.png` (untuk background terang), `public/brand/logo-light.png` (untuk background gelap), `public/favicon.png`, `public/apple-touch-icon.png` |
+| Gambar preview saat link dibagikan (WhatsApp/sosmed) | `public/og-image.jpg` (1200×630) |
 | Domain | `astro.config.mjs` (`site`) dan `public/robots.txt` |
 | Foto portofolio / tim | taruh di `public/`, lalu ganti placeholder di `src/pages/index.astro` |
 
@@ -51,5 +51,5 @@ src/
   components/         ← Header, Footer, Logo, Icon
   layouts/Layout.astro← <head>, SEO, schema, script animasi
   styles/global.css   ← tema warna & font
-public/               ← favicon, og-image, robots.txt, _headers
+public/               ← logo (brand/), favicon, og-image, robots.txt, _headers
 ```

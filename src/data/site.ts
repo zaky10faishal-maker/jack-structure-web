@@ -157,12 +157,12 @@ export const pricing = [
 ];
 
 export const projects = [
-  { title: 'Gedung Kantor 8 Lantai', category: 'Gedung', location: 'Jakarta Selatan', area: '9.600 m²', year: 2025, tone: 'from-sky-500/30' },
-  { title: 'Gudang Logistik Bentang 40 m', category: 'Baja', location: 'Cikarang, Bekasi', area: '6.000 m²', year: 2025, tone: 'from-amber-500/30' },
-  { title: 'Rumah Sakit Tipe C', category: 'Gedung', location: 'Semarang', area: '12.400 m²', year: 2024, tone: 'from-emerald-500/30' },
-  { title: 'Ruko 3 Lantai (12 unit)', category: 'Komersial', location: 'Tangerang', area: '3.240 m²', year: 2024, tone: 'from-violet-500/30' },
-  { title: 'Pabrik Pengolahan Makanan', category: 'Industri', location: 'Karawang', area: '8.800 m²', year: 2023, tone: 'from-rose-500/30' },
-  { title: 'Perkuatan Struktur Sekolah', category: 'Audit', location: 'Bandung', area: '2.100 m²', year: 2023, tone: 'from-cyan-500/30' },
+  { title: 'Gedung Kantor 8 Lantai', category: 'Gedung', location: 'Jakarta Selatan', area: '9.600 m²', year: 2025, tone: 'from-brand-500/15' },
+  { title: 'Gudang Logistik Bentang 40 m', category: 'Baja', location: 'Cikarang, Bekasi', area: '6.000 m²', year: 2025, tone: 'from-brand-500/35' },
+  { title: 'Rumah Sakit Tipe C', category: 'Gedung', location: 'Semarang', area: '12.400 m²', year: 2024, tone: 'from-brand-500/15' },
+  { title: 'Ruko 3 Lantai (12 unit)', category: 'Komersial', location: 'Tangerang', area: '3.240 m²', year: 2024, tone: 'from-brand-500/15' },
+  { title: 'Pabrik Pengolahan Makanan', category: 'Industri', location: 'Karawang', area: '8.800 m²', year: 2023, tone: 'from-brand-500/35' },
+  { title: 'Perkuatan Struktur Sekolah', category: 'Audit', location: 'Bandung', area: '2.100 m²', year: 2023, tone: 'from-brand-500/15' },
 ];
 
 export const team = [

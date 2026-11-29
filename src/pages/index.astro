@@ -21,7 +21,7 @@ const initials = (n: string) =>
     <section class="relative overflow-hidden bg-ink-950 text-white">
       <div class="blueprint absolute inset-0"></div>
       <div class="absolute -top-40 -right-40 h-[36rem] w-[36rem] rounded-full bg-brand-500/15 blur-3xl"></div>
-      <div class="absolute -bottom-48 -left-32 h-[30rem] w-[30rem] rounded-full bg-sky-500/10 blur-3xl"></div>
+      <div class="absolute -bottom-48 -left-32 h-[30rem] w-[30rem] rounded-full bg-brand-600/10 blur-3xl"></div>
 
       <div class="container-x relative grid items-center gap-14 pt-32 pb-20 lg:grid-cols-12 lg:pt-40 lg:pb-28">
         <div class="lg:col-span-7">
@@ -31,11 +31,11 @@ const initials = (n: string) =>
           </p>
           <h1 class="mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
             Struktur yang aman,<br />
-            <span class="bg-gradient-to-r from-brand-400 to-amber-200 bg-clip-text text-transparent">efisien,</span> dan siap dibangun.
+            <span class="bg-gradient-to-r from-brand-400 to-brand-100 bg-clip-text text-transparent">efisien,</span> dan siap dibangun.
           </h1>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
-            {company.name} membantu developer, kontraktor, dan pemilik bangunan dengan perhitungan struktur,
-            gambar kerja, dan dokumen perizinan yang presisi, dikerjakan oleh engineer bersertifikat.
+            Kami menghitung kekuatan pondasi, kolom, balok, dan atap bangunan Anda, lalu menyerahkannya dalam bentuk
+            laporan dan gambar kerja yang mudah dipahami kontraktor serta siap untuk pengurusan izin (PBG).
           </p>
           <div class="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href={waLink()} target="_blank" rel="noopener" class="btn btn-primary">
@@ -59,7 +59,7 @@ const initials = (n: string) =>
             <svg viewBox="0 0 400 320" class="mt-4 w-full" role="img" aria-label="Ilustrasi rangka struktur bangunan bertingkat">
               <defs>
                 <linearGradient id="col" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0" stop-color="#fbbf24" /><stop offset="1" stop-color="#d97706" />
+                  <stop offset="0" stop-color="#ffa633" /><stop offset="1" stop-color="#dc7600" />
                 </linearGradient>
               </defs>
               <g stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 5">
@@ -78,13 +78,13 @@ const initials = (n: string) =>
                 <rect x="254" y="56" width="12" height="214" rx="2" /><rect x="334" y="56" width="12" height="214" rx="2" />
               </g>
               <!-- pondasi -->
-              <g fill="#38bdf8" fill-opacity="0.55">
+              <g fill="#8a817a" fill-opacity="0.7">
                 <rect x="40" y="270" width="40" height="14" rx="2" /><rect x="140" y="270" width="40" height="14" rx="2" />
                 <rect x="240" y="270" width="40" height="14" rx="2" /><rect x="320" y="270" width="40" height="14" rx="2" />
               </g>
               <line x1="20" y1="284" x2="380" y2="284" stroke="rgba(255,255,255,0.35)" />
               <!-- garis dimensi -->
-              <g stroke="#fbbf24" stroke-width="1" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10">
+              <g stroke="#ffa633" stroke-width="1" fill="#ffa633" font-family="JetBrains Mono, monospace" font-size="10">
                 <line x1="60" y1="306" x2="160" y2="306" /><line x1="60" y1="300" x2="60" y2="312" /><line x1="160" y1="300" x2="160" y2="312" />
                 <text x="96" y="302" stroke="none">6.00 m</text>
                 <line x1="372" y1="61" x2="372" y2="131" /><line x1="366" y1="61" x2="378" y2="61" /><line x1="366" y1="131" x2="378" y2="131" />
@@ -147,7 +147,7 @@ const initials = (n: string) =>
           {services.map((s, i) => (
             <article class="reveal group relative bg-white p-8 transition hover:bg-slate-50" style={`transition-delay:${i * 60}ms`}>
               <span class="absolute top-8 right-8 font-mono text-xs text-slate-300">0{i + 1}</span>
-              <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-ink-900 text-brand-400 transition group-hover:bg-brand-500 group-hover:text-ink-950">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-ink-900 text-brand-400 transition group-hover:bg-brand-500 group-hover:text-white">
                 <Icon name={s.icon} />
               </div>
               <h3 class="mt-6 text-lg font-bold text-ink-900">{s.title}</h3>
@@ -218,7 +218,7 @@ const initials = (n: string) =>
               'reveal relative flex flex-col rounded-3xl p-8',
               p.featured ? 'bg-ink-900 text-white shadow-2xl shadow-ink-900/30 lg:-my-4 lg:py-12' : 'border border-slate-200 bg-white',
             ]}>
-              {p.featured && <span class="absolute -top-3 left-8 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-ink-950">Paling populer</span>}
+              {p.featured && <span class="absolute -top-3 left-8 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-white">Paling populer</span>}
               <h3 class:list={['text-lg font-bold', p.featured ? 'text-white' : 'text-ink-900']}>{p.name}</h3>
               <p class:list={['mt-1 text-sm', p.featured ? 'text-white/60' : 'text-slate-500']}>{p.note}</p>
               <p class="mt-6 flex items-baseline gap-1">
@@ -266,7 +266,7 @@ const initials = (n: string) =>
                     <path d={`M30 130V${60 - (i % 3) * 10}h${60 + (i % 2) * 20}v${70 + (i % 3) * 10}`} />
                     <path d={`M${110 + (i % 2) * 10} 130V80h55v50`} />
                     {[0, 1, 2, 3].map((k) => <path d={`M30 ${130 - (k + 1) * 16}h${60 + (i % 2) * 20}`} stroke-dasharray="2 3" />)}
-                    <path d="M15 130h170" stroke="rgba(251,191,36,0.9)" />
+                    <path d="M15 130h170" stroke="rgba(248,143,0,0.95)" />
                   </g>
                 </svg>
                 <span class="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink-900">{p.category}</span>
@@ -351,7 +351,7 @@ const initials = (n: string) =>
             <details class="reveal group rounded-2xl border border-slate-200 bg-white px-6 open:shadow-sm" open={i === 0}>
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-ink-900">
                 {f.q}
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 transition group-open:rotate-45 group-open:bg-brand-500">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 transition group-open:rotate-45 group-open:bg-brand-500 group-open:text-white">
                   <Icon name="plus" class="h-4 w-4" />
                 </span>
               </summary>
