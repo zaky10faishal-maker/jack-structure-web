@@ -7,16 +7,12 @@ const year = new Date().getFullYear();
 
 <footer class="bg-ink-950 text-[15px] text-white/65">
   <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
-    <div class="lg:col-span-1">
+    <div>
       <Logo class="h-12" />
       <p class="mt-5 text-sm leading-relaxed">{company.description}</p>
-      <div class="mt-6 flex gap-2">
-        {Object.entries(company.socials).map(([name, href]) => (
-          <a href={href} target="_blank" rel="noopener" aria-label={name} class="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-white/15 transition hover:border-brand-500 hover:text-brand-400">
-            <Icon name={name} class="h-5 w-5" />
-          </a>
-        ))}
-      </div>
+      <a href={company.instagram} target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-[3px] border border-white/15 px-4 py-2.5 text-sm transition hover:border-brand-500 hover:text-white">
+        <Icon name="instagram" class="h-5 w-5 text-brand-500" /> {company.instagramHandle}
+      </a>
     </div>
 
     <div>
@@ -27,7 +23,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div>
-      <h3 class="font-display text-xl font-semibold tracking-wide text-white uppercase">Perusahaan</h3>
+      <h3 class="font-display text-xl font-semibold tracking-wide text-white uppercase">Menu</h3>
       <ul class="mt-5 space-y-3 text-sm">
         {nav.map((n) => <li><a href={n.href} class="hover:text-white">{n.label}</a></li>)}
       </ul>
@@ -36,17 +32,22 @@ const year = new Date().getFullYear();
     <div>
       <h3 class="font-display text-xl font-semibold tracking-wide text-white uppercase">Kontak</h3>
       <ul class="mt-5 space-y-4 text-sm">
-        <li class="flex gap-3"><Icon name="whatsapp" class="h-5 w-5 shrink-0 text-brand-500" /><a href={waLink()} target="_blank" rel="noopener" class="hover:text-white">{company.whatsappDisplay}</a></li>
-        <li class="flex gap-3"><Icon name="mail" class="h-5 w-5 shrink-0 text-brand-500" /><a href={`mailto:${company.email}`} class="hover:text-white">{company.email}</a></li>
-        <li class="flex gap-3"><Icon name="pin" class="h-5 w-5 shrink-0 text-brand-500" /><a href={company.mapsUrl} target="_blank" rel="noopener" class="hover:text-white">{company.address}</a></li>
-        <li class="flex gap-3"><Icon name="clock" class="h-5 w-5 shrink-0 text-brand-500" /><span>{company.hours}</span></li>
+        <li class="flex gap-3">
+          <Icon name="whatsapp" class="h-5 w-5 shrink-0 text-brand-500" />
+          <span class="flex flex-col gap-1">
+            <a href={waLink()} target="_blank" rel="noopener" class="hover:text-white">{company.whatsappDisplay}</a>
+            <a href={waLink(undefined, company.whatsapp2)} target="_blank" rel="noopener" class="hover:text-white">{company.whatsapp2Display}</a>
+          </span>
+        </li>
+        <li class="flex gap-3"><Icon name="mail" class="h-5 w-5 shrink-0 text-brand-500" /><a href={`mailto:${company.email}`} class="break-all hover:text-white">{company.email}</a></li>
+        <li class="flex gap-3"><Icon name="pin" class="h-5 w-5 shrink-0 text-brand-500" /><span>Melayani proyek di seluruh Indonesia</span></li>
       </ul>
     </div>
   </div>
 
   <div class="border-t border-white/10">
     <div class="container-x flex flex-col gap-2 py-6 text-xs text-white/50 sm:flex-row sm:justify-between">
-      <p>© {year} {company.legalName}. Hak cipta dilindungi.</p>
+      <p>© {year} {company.name}. Hak cipta dilindungi.</p>
       <p>Perencanaan struktur sesuai SNI 1726 · 2847 · 1729 · 1727</p>
     </div>
   </div>

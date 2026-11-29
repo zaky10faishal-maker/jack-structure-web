@@ -17,15 +17,14 @@ const ogImage = new URL('/og-image.jpg', Astro.site);
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: company.legalName,
-  alternateName: company.name,
+  name: company.name,
   description: company.description,
   url: Astro.site?.toString(),
   logo: new URL('/brand/logo.png', Astro.site).toString(),
-  telephone: company.phone,
+  image: new URL('/og-image.jpg', Astro.site).toString(),
+  telephone: '+' + company.whatsapp,
   email: company.email,
-  foundingDate: String(company.founded),
-  address: { '@type': 'PostalAddress', streetAddress: company.address, addressCountry: 'ID' },
+  sameAs: [company.instagram],
   areaServed: 'ID',
 };
 ---

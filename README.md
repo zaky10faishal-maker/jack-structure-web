@@ -56,9 +56,9 @@ public/               ← logo (brand/), favicon, og-image, robots.txt, _headers
 
 ## Foto
 
-Foto di `public/images/` adalah foto stok dari [Pexels](https://www.pexels.com) (Pexels License: gratis untuk komersial, tanpa wajib atribusi), sudah diberi color grading hangat agar selaras dengan warna logo.
-
-**Penting:** foto portofolio (`prj-*.webp`) **bukan proyek Jack Structure**. Ganti dengan foto proyek asli sebelum situs dipublikasikan. Ukuran yang disarankan 900×675 px (rasio 4:3), format WebP/JPG.
+- `public/images/portfolio/`: model analisis struktur dari proyek asli (dipotong dari feed Instagram @jasastruktur.str). Untuk kualitas lebih tajam, ganti dengan file gambar aslinya (rasio 4:3, minimal 800×600 px).
+- `public/images/testimoni/`: foto serah terima proyek Bapak Paul dan foto pengecoran proyek di Kartosuro.
+- Foto lain (hero, tentang kami, layanan, CTA) adalah foto stok dari [Pexels](https://www.pexels.com) (Pexels License: gratis untuk komersial, tanpa wajib atribusi), diberi color grading hangat agar selaras dengan logo.
 
 | File | ID foto Pexels |
 |---|---|
@@ -66,4 +66,3 @@ Foto di `public/images/` adalah foto stok dari [Pexels](https://www.pexels.com) 
 | about | 8961133 |
 | cta | 2314022 |
 | svc-gedung / baja / pondasi / ded / audit / pbg | 14169558 / 29274538 / 2314022 / 8482821 / 1216589 / 8482865 |
-| prj-kantor / gudang / rs / rumah / pabrik / tower | 37293743 / 20507715 / 9741487 / 40252144 / 17180396 / 7121536 |

@@ -1,64 +1,55 @@
 // =====================================================================
 //  DATA SITUS JACK STRUCTURE
 //  Semua teks, angka, harga, dan kontak di situs diambil dari file ini.
-//  Data di bawah masih DUMMY — ganti dengan data asli perusahaan.
 // =====================================================================
 
 export const company = {
   name: 'Jack Structure',
-  legalName: 'PT Jack Structure Indonesia', // DUMMY
   tagline: 'Konsultan Struktur Bangunan',
   description:
-    'Jack Structure adalah konsultan perencanaan struktur bangunan. Kami menyediakan perhitungan struktur, gambar kerja, dan dokumen teknis yang akurat, efisien, dan siap untuk perizinan.',
-  founded: 2016, // DUMMY
-  whatsapp: '6281234567890', // DUMMY — format internasional tanpa "+"
-  whatsappDisplay: '+62 812-3456-7890',
-  email: 'halo@jackstructure.com', // DUMMY
-  phone: '(021) 5000-1234', // DUMMY
-  address: 'Jl. Teknik Sipil No. 12, Kebayoran Baru, Jakarta Selatan 12110', // DUMMY
-  mapsUrl: 'https://maps.google.com/?q=Jakarta+Selatan',
-  hours: 'Senin–Jumat, 08.00–17.00 WIB',
-  socials: {
-    instagram: 'https://instagram.com/',
-    linkedin: 'https://linkedin.com/',
-    youtube: 'https://youtube.com/',
-  },
+    'Jack Structure adalah jasa perencanaan dan perhitungan struktur bangunan. Kami menyediakan analisis struktur, gambar kerja, dan laporan perhitungan yang akurat, efisien, dan siap dipakai di lapangan.',
+  // Nomor utama dipakai untuk semua tombol WhatsApp
+  whatsapp: '6282314699620',
+  whatsappDisplay: '0823-1469-9620',
+  whatsapp2: '6282146042965',
+  whatsapp2Display: '0821-4604-2965',
+  email: 'jasahitungs@gmail.com',
+  instagram: 'https://www.instagram.com/jasastruktur.str',
+  instagramHandle: '@jasastruktur.str',
 };
 
-export const waLink = (text = 'Halo Jack Structure, saya ingin konsultasi perhitungan struktur.') =>
-  `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;
+export const waLink = (text = 'Halo Jack Structure, saya ingin konsultasi perhitungan struktur.', number = company.whatsapp) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 
 export const nav = [
   { label: 'Tentang', href: '#tentang' },
   { label: 'Layanan', href: '#layanan' },
-  { label: 'Proses', href: '#proses' },
   { label: 'Portofolio', href: '#portofolio' },
   { label: 'Harga', href: '#harga' },
+  { label: 'Testimoni', href: '#testimoni' },
   { label: 'FAQ', href: '#faq' },
 ];
 
-export const stats = [
-  // value 'years' dihitung otomatis dari company.founded saat halaman dirender
-  { value: 'years' as const, suffix: '+', label: 'Tahun pengalaman' },
-  { value: 450, suffix: '+', label: 'Proyek selesai' },
-  { value: 1.2, suffix: ' jt m²', label: 'Total luas terencana', decimals: 1 },
-  { value: 12, suffix: '', label: 'Engineer bersertifikat' },
+// value = angka (dengan animasi hitung), text = teks biasa
+export const stats: { value?: number; text?: string; suffix?: string; label: string }[] = [
+  { value: 3, label: 'Engineer teknik sipil' },
+  { value: 6, suffix: '+', label: 'Kota & kabupaten terlayani' },
+  { text: '2×', label: 'Revisi minor di setiap paket' },
+  { text: 'SNI', label: 'Acuan setiap perhitungan' },
 ];
-
-export const clients = ['Arkana Land', 'Bumi Karya', 'Nusantara Logistik', 'Sinar Baja', 'Graha Medika', 'Adhi Persada'];
 
 export const services = [
   {
     icon: 'building',
     image: '/images/svc-gedung.webp',
     title: 'Perhitungan Struktur Gedung',
-    desc: 'Analisis struktur beton bertulang untuk rumah, ruko, kantor, hotel, sekolah, dan gedung bertingkat sesuai SNI terbaru.',
+    desc: 'Analisis struktur beton bertulang untuk rumah tinggal, kos, ruko, kantor, dan gedung bertingkat sesuai SNI terbaru.',
   },
   {
     icon: 'warehouse',
     image: '/images/svc-baja.webp',
-    title: 'Struktur Baja & Gudang',
-    desc: 'Perencanaan rangka baja WF, gable frame, dan atap bentang lebar untuk gudang, pabrik, dan hanggar.',
+    title: 'Struktur Baja & Atap',
+    desc: 'Perencanaan rangka baja untuk pabrik, gudang, hanggar, dan atap bentang lebar seperti lapangan padel.',
   },
   {
     icon: 'foundation',
@@ -75,14 +66,14 @@ export const services = [
   {
     icon: 'shield',
     image: '/images/svc-audit.webp',
-    title: 'Evaluasi & Audit Struktur',
-    desc: 'Pemeriksaan kelaikan bangunan eksisting, analisis retak, serta rekomendasi perkuatan dan renovasi.',
+    title: 'Evaluasi Struktur',
+    desc: 'Pemeriksaan bangunan eksisting, analisis retak, serta rekomendasi perkuatan untuk renovasi atau penambahan lantai.',
   },
   {
     icon: 'document',
     image: '/images/svc-pbg.webp',
-    title: 'Dokumen PBG & SLF',
-    desc: 'Laporan perhitungan bertanda tangan tenaga ahli bersertifikat sebagai dokumen pendukung perizinan.',
+    title: 'Dokumen Pendukung PBG',
+    desc: 'Laporan perhitungan dan gambar struktur untuk pengajuan izin. Tanda tangan tenaga ahli (SKK) tersedia dengan harga custom.',
   },
 ];
 
@@ -96,107 +87,107 @@ export const advantages = [
     desc: 'Optimasi dimensi dan penulangan sehingga biaya struktur hemat tanpa mengurangi keamanan.',
   },
   {
-    title: 'Tenaga ahli bersertifikat',
-    desc: 'Dikerjakan dan diverifikasi oleh engineer dengan sertifikat kompetensi (SKK) Ahli Teknik Bangunan Gedung.',
+    title: 'Dikerjakan engineer sipil',
+    desc: 'Setiap perhitungan dikerjakan dan diperiksa langsung oleh tim engineer teknik sipil kami.',
   },
   {
-    title: 'Tepat waktu & transparan',
-    desc: 'Lingkup, biaya, dan jadwal disepakati di awal. Progres dilaporkan secara berkala.',
+    title: 'Jelas & transparan',
+    desc: 'Lingkup pekerjaan dan biaya disepakati di awal, tanpa biaya tersembunyi.',
   },
 ];
 
 export const process = [
   { step: '01', title: 'Konsultasi gratis', desc: 'Ceritakan kebutuhan proyek dan kirim gambar arsitektur via WhatsApp atau email.' },
-  { step: '02', title: 'Penawaran', desc: 'Kami kirim penawaran berisi lingkup, biaya, dan estimasi waktu dalam 1×24 jam.' },
+  { step: '02', title: 'Penawaran', desc: 'Kami kirim penawaran berisi lingkup pekerjaan dan biaya.' },
   { step: '03', title: 'Analisis & desain', desc: 'Pemodelan 3D, analisis beban dan gempa, lalu desain elemen struktur.' },
-  { step: '04', title: 'Review & revisi', desc: 'Hasil dipresentasikan dan direvisi bersama Anda sampai sesuai.' },
+  { step: '04', title: 'Review & revisi', desc: 'Hasil dibahas bersama Anda, dengan 2× revisi minor.' },
   { step: '05', title: 'Serah terima', desc: 'Laporan perhitungan, gambar kerja, dan file pendukung diserahkan.' },
 ];
 
 export const pricing = [
   {
     name: 'Basic',
-    price: '2,5',
+    price: '1,9',
     unit: 'juta',
-    note: 'Mulai dari, untuk rumah tinggal ≤ 300 m²',
+    note: 'Untuk rumah tinggal & bangunan sederhana',
     features: [
       'Konsultasi desain awal',
       'Perhitungan beban & gempa',
       'Pondasi, sloof, kolom, balok, pelat',
       'Laporan perhitungan (PDF)',
-      '2× revisi',
+      '2× revisi minor',
     ],
-    duration: '5–7 hari kerja',
     featured: false,
   },
   {
     name: 'Professional',
-    price: '6,5',
+    price: '4,8',
     unit: 'juta',
-    note: 'Mulai dari, untuk gedung / gudang ≤ 1.500 m²',
+    note: 'Untuk gedung, gudang & struktur baja',
     features: [
       'Semua fitur Basic',
-      'Pemodelan 3D (ETABS / SAP2000)',
-      'Rangka atap baja',
+      'Pemodelan 3D struktur',
+      'Perhitungan rangka atap baja',
       'Gambar kerja struktur (DWG + PDF)',
-      'Rencana Anggaran Biaya struktur',
-      '3× revisi',
+      '2× revisi minor',
     ],
-    duration: '7–14 hari kerja',
     featured: true,
   },
   {
     name: 'Enterprise',
     price: 'Custom',
     unit: '',
-    note: 'Gedung bertingkat, industri, & proyek kompleks',
+    note: 'Proyek besar, kompleks, atau butuh SKK',
     features: [
       'Semua fitur Professional',
-      'Analisis dinamik & pushover',
       'Tanda tangan tenaga ahli (SKK)',
-      'Pendampingan PBG / SLF',
-      'Asistensi lapangan',
-      'Revisi sesuai kontrak',
+      'Lingkup sesuai kebutuhan proyek',
+      'Revisi sesuai kesepakatan',
     ],
-    duration: 'Sesuai jadwal proyek',
     featured: false,
   },
 ];
 
-// Foto portofolio masih foto stok (Pexels) — GANTI dengan foto proyek asli.
+export const pricingNote = 'Paket Basic dan Professional belum termasuk SKK dan RAB (Rencana Anggaran Biaya). SKK dapat ditambahkan dengan harga custom.';
+
+// Hasil pemodelan dari proyek asli (sumber: feed Instagram @jasastruktur.str).
+// Data teknis & identitas proyek telah disamarkan.
 export const projects = [
-  { title: 'Gedung Kantor 8 Lantai', category: 'Gedung', location: 'Jakarta Selatan', area: '9.600 m²', year: 2025, image: '/images/prj-kantor.webp' },
-  { title: 'Gudang Logistik Bentang 40 m', category: 'Baja', location: 'Cikarang, Bekasi', area: '6.000 m²', year: 2025, image: '/images/prj-gudang.webp' },
-  { title: 'Rumah Sakit Tipe C', category: 'Gedung', location: 'Semarang', area: '12.400 m²', year: 2024, image: '/images/prj-rs.webp' },
-  { title: 'Rumah 2 Lantai Rangka Baja', category: 'Hunian', location: 'Tangerang Selatan', area: '420 m²', year: 2024, image: '/images/prj-rumah.webp' },
-  { title: 'Pabrik Pengolahan Makanan', category: 'Industri', location: 'Karawang', area: '8.800 m²', year: 2023, image: '/images/prj-pabrik.webp' },
-  { title: 'Apartemen 15 Lantai', category: 'Gedung Tinggi', location: 'Surabaya', area: '21.000 m²', year: 2023, image: '/images/prj-tower.webp' },
+  { title: 'Rumah Tinggal', category: 'Hunian', location: 'Bogor', image: '/images/portfolio/rumah-bogor.webp' },
+  { title: 'Kos', category: 'Hunian', location: 'Sleman', image: '/images/portfolio/kos-sleman.webp' },
+  { title: 'Factory', category: 'Industri', location: 'Banten', image: '/images/portfolio/factory-banten.webp' },
+  { title: 'Factory', category: 'Industri', location: 'Purwakarta', image: '/images/portfolio/factory-purwakarta.webp' },
+  { title: 'Factory', category: 'Industri', location: 'Tangerang', image: '/images/portfolio/factory-tangerang.webp' },
+  { title: 'Hanggar Padel Court', category: 'Baja', location: '', image: '/images/portfolio/hanggar-padel.webp' },
+  { title: 'Atap Baja Padel Court', category: 'Baja', location: '', image: '/images/portfolio/padel-atap.webp' },
+  { title: 'Padel Court Roof', category: 'Baja', location: '', image: '/images/portfolio/padel-roof.webp' },
 ];
 
 export const team = [
-  { name: 'Ir. Jack Hartono, M.T.', role: 'Principal Engineer', cert: 'SKK Ahli Utama Teknik Bangunan Gedung' },
-  { name: 'Rina Kusuma, S.T., M.T.', role: 'Lead Structural Engineer', cert: 'SKK Ahli Madya Teknik Bangunan Gedung' },
-  { name: 'Dimas Pratama, S.T.', role: 'Steel Structure Engineer', cert: 'SKK Ahli Muda Teknik Bangunan Gedung' },
-  { name: 'Ayu Lestari, S.T.', role: 'Drafter & BIM Specialist', cert: 'Autodesk Certified Professional' },
+  { name: 'Muhammad Zaky Faishal, S.T.' },
+  { name: 'Rifki Alfirahman, S.T., M.Eng.' },
+  { name: 'Yosa Rafi Takabeya, S.T.' },
 ];
 
 export const testimonials = [
   {
-    quote: 'Perhitungannya detail dan efisien. Volume besi turun hampir 15% dibanding desain awal kami, tanpa kompromi keamanan.',
-    name: 'Hendra Wijaya',
-    role: 'Direktur, PT Bumi Karya Konstruksi',
-  },
-  {
-    quote: 'Responsif dan tepat waktu. Dokumen struktur langsung diterima saat pengajuan PBG tanpa revisi besar.',
-    name: 'Sari Anggraini',
-    role: 'Project Manager, Arkana Land',
-  },
-  {
-    quote: 'Gambar kerjanya jelas sehingga tim lapangan tidak bingung. Komunikasi dengan engineer juga enak.',
-    name: 'Budi Santoso',
-    role: 'Kontraktor, CV Sinar Baja',
+    quote:
+      'Jasa analisis struktur dari Jack Structure sangat membantu kami dalam merencanakan pembangunan rumah kos. Desain strukturnya layak dan bagus, gambar kerjanya disusun rapi dan lengkap sehingga mudah dipahami. Tim juga komunikatif dan responsif selama proses. Sangat recommended, mantap!',
+    name: 'Bapak Paul',
+    role: 'Pemilik proyek rumah kos',
+    image: '/images/testimoni/paul.webp',
+    imageAlt: 'Serah terima dokumen gambar kerja proyek rumah kos Bapak Paul',
+    caption: 'Serah terima dokumen gambar kerja (DED)',
   },
 ];
+
+export const fieldUpdate = {
+  title: 'Sudah dibangun di lapangan',
+  location: 'Kartosuro, Jawa Tengah',
+  desc: 'Tahap pengecoran pelat lantai pada proyek klien kami, dibangun berdasarkan desain struktur dari Jack Structure.',
+  image: '/images/testimoni/kartosuro.webp',
+  imageAlt: 'Proses pengecoran pelat lantai di proyek Kartosuro, Jawa Tengah',
+};
 
 export const faqs = [
   {
@@ -204,19 +195,19 @@ export const faqs = [
     a: 'Minimal gambar arsitektur (denah, tampak, potongan) dan lokasi proyek. Data tanah (sondir/SPT) sangat disarankan untuk desain pondasi; jika belum ada, kami bantu arahkan.',
   },
   {
+    q: 'Apakah harga paket sudah termasuk SKK dan RAB?',
+    a: 'Belum. Paket Basic dan Professional belum termasuk SKK (tanda tangan tenaga ahli) dan RAB. Jika membutuhkan SKK, harga akan disesuaikan (custom) dengan proyek Anda.',
+  },
+  {
+    q: 'Berapa kali revisi yang didapat?',
+    a: 'Setiap paket mendapatkan 2× revisi minor. Perubahan besar pada desain arsitektur akan dibahas terlebih dahulu bersama Anda.',
+  },
+  {
     q: 'Apakah dokumen bisa dipakai untuk pengajuan PBG?',
-    a: 'Bisa. Laporan perhitungan dan gambar kerja disusun sesuai format yang umum diminta dinas, dan dapat ditandatangani tenaga ahli bersertifikat (paket Enterprise atau add-on).',
+    a: 'Laporan perhitungan dan gambar kerja dapat digunakan sebagai dokumen pendukung pengajuan PBG. Untuk kebutuhan tanda tangan tenaga ahli (SKK), silakan hubungi kami untuk harga custom.',
   },
   {
-    q: 'Berapa lama waktu pengerjaannya?',
-    a: 'Rumah tinggal umumnya 5–7 hari kerja, gedung atau gudang menengah 7–14 hari kerja. Proyek besar menyesuaikan jadwal yang disepakati.',
-  },
-  {
-    q: 'Apakah melayani proyek di luar Jakarta?',
-    a: 'Ya. Kami melayani proyek di seluruh Indonesia secara online, dan kunjungan lapangan dapat diatur sesuai kebutuhan.',
-  },
-  {
-    q: 'Bagaimana sistem pembayarannya?',
-    a: 'Umumnya DP 50% di awal dan pelunasan 50% sebelum serah terima file final. Untuk proyek besar dapat dibuat termin sesuai progres.',
+    q: 'Apakah melayani proyek di luar kota?',
+    a: 'Ya. Kami telah menangani proyek di Bogor, Tangerang, Banten, Purwakarta, Sleman, hingga Kartosuro. Konsultasi dan koordinasi dilakukan secara online via WhatsApp atau email.',
   },
 ];
