@@ -1,0 +1,18 @@
+{
+  // Konfigurasi deploy Cloudflare Workers (situs statis)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jack-structure-web",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Tampilkan halaman 404 buatan kita untuk URL yang tidak ada
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "jackstructure.com", "custom_domain": true },
+    { "pattern": "www.jackstructure.com", "custom_domain": true }
+  ],
+  // Matikan alamat *.workers.dev agar situs hanya bisa diakses lewat domain resmi
+  "workers_dev": false,
+  "preview_urls": false
+}

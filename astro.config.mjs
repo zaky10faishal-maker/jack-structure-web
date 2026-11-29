@@ -7,5 +7,6 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://jackstructure.com',
   integrations: [sitemap()],
-  vite: { plugins: [tailwindcss()] },
+  // assetsInlineLimit 0: script dikeluarkan sebagai file terpisah agar CSP bisa ketat
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });
