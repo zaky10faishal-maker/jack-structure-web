@@ -29,11 +29,11 @@ export const waLink = (text = 'Halo Jack Structure, saya ingin konsultasi perhit
   `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const nav = [
+  { label: 'Tentang', href: '#tentang' },
   { label: 'Layanan', href: '#layanan' },
   { label: 'Proses', href: '#proses' },
-  { label: 'Harga', href: '#harga' },
   { label: 'Portofolio', href: '#portofolio' },
-  { label: 'Tentang', href: '#tentang' },
+  { label: 'Harga', href: '#harga' },
   { label: 'FAQ', href: '#faq' },
 ];
 
@@ -49,31 +49,37 @@ export const clients = ['Arkana Land', 'Bumi Karya', 'Nusantara Logistik', 'Sina
 export const services = [
   {
     icon: 'building',
+    image: '/images/svc-gedung.webp',
     title: 'Perhitungan Struktur Gedung',
     desc: 'Analisis struktur beton bertulang untuk rumah, ruko, kantor, hotel, sekolah, dan gedung bertingkat sesuai SNI terbaru.',
   },
   {
     icon: 'warehouse',
+    image: '/images/svc-baja.webp',
     title: 'Struktur Baja & Gudang',
     desc: 'Perencanaan rangka baja WF, gable frame, dan atap bentang lebar untuk gudang, pabrik, dan hanggar.',
   },
   {
     icon: 'foundation',
+    image: '/images/svc-pondasi.webp',
     title: 'Desain Pondasi',
     desc: 'Pondasi dangkal, tiang pancang, dan bored pile berdasarkan data tanah (sondir/SPT) untuk daya dukung optimal.',
   },
   {
     icon: 'blueprint',
+    image: '/images/svc-ded.webp',
     title: 'Gambar Kerja (DED)',
     desc: 'Gambar detail struktur siap pakai untuk kontraktor: denah, potongan, detail penulangan, dan sambungan.',
   },
   {
     icon: 'shield',
+    image: '/images/svc-audit.webp',
     title: 'Evaluasi & Audit Struktur',
     desc: 'Pemeriksaan kelaikan bangunan eksisting, analisis retak, serta rekomendasi perkuatan dan renovasi.',
   },
   {
     icon: 'document',
+    image: '/images/svc-pbg.webp',
     title: 'Dokumen PBG & SLF',
     desc: 'Laporan perhitungan bertanda tangan tenaga ahli bersertifikat sebagai dokumen pendukung perizinan.',
   },
@@ -156,13 +162,14 @@ export const pricing = [
   },
 ];
 
+// Foto portofolio masih foto stok (Pexels) — GANTI dengan foto proyek asli.
 export const projects = [
-  { title: 'Gedung Kantor 8 Lantai', category: 'Gedung', location: 'Jakarta Selatan', area: '9.600 m²', year: 2025, tone: 'from-brand-500/15' },
-  { title: 'Gudang Logistik Bentang 40 m', category: 'Baja', location: 'Cikarang, Bekasi', area: '6.000 m²', year: 2025, tone: 'from-brand-500/35' },
-  { title: 'Rumah Sakit Tipe C', category: 'Gedung', location: 'Semarang', area: '12.400 m²', year: 2024, tone: 'from-brand-500/15' },
-  { title: 'Ruko 3 Lantai (12 unit)', category: 'Komersial', location: 'Tangerang', area: '3.240 m²', year: 2024, tone: 'from-brand-500/15' },
-  { title: 'Pabrik Pengolahan Makanan', category: 'Industri', location: 'Karawang', area: '8.800 m²', year: 2023, tone: 'from-brand-500/35' },
-  { title: 'Perkuatan Struktur Sekolah', category: 'Audit', location: 'Bandung', area: '2.100 m²', year: 2023, tone: 'from-brand-500/15' },
+  { title: 'Gedung Kantor 8 Lantai', category: 'Gedung', location: 'Jakarta Selatan', area: '9.600 m²', year: 2025, image: '/images/prj-kantor.webp' },
+  { title: 'Gudang Logistik Bentang 40 m', category: 'Baja', location: 'Cikarang, Bekasi', area: '6.000 m²', year: 2025, image: '/images/prj-gudang.webp' },
+  { title: 'Rumah Sakit Tipe C', category: 'Gedung', location: 'Semarang', area: '12.400 m²', year: 2024, image: '/images/prj-rs.webp' },
+  { title: 'Rumah 2 Lantai Rangka Baja', category: 'Hunian', location: 'Tangerang Selatan', area: '420 m²', year: 2024, image: '/images/prj-rumah.webp' },
+  { title: 'Pabrik Pengolahan Makanan', category: 'Industri', location: 'Karawang', area: '8.800 m²', year: 2023, image: '/images/prj-pabrik.webp' },
+  { title: 'Apartemen 15 Lantai', category: 'Gedung Tinggi', location: 'Surabaya', area: '21.000 m²', year: 2023, image: '/images/prj-tower.webp' },
 ];
 
 export const team = [

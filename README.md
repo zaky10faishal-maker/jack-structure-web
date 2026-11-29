@@ -53,3 +53,17 @@ src/
   styles/global.css   ← tema warna & font
 public/               ← logo (brand/), favicon, og-image, robots.txt, _headers
 ```
+
+## Foto
+
+Foto di `public/images/` adalah foto stok dari [Pexels](https://www.pexels.com) (Pexels License: gratis untuk komersial, tanpa wajib atribusi), sudah diberi color grading hangat agar selaras dengan warna logo.
+
+**Penting:** foto portofolio (`prj-*.webp`) **bukan proyek Jack Structure**. Ganti dengan foto proyek asli sebelum situs dipublikasikan. Ukuran yang disarankan 900×675 px (rasio 4:3), format WebP/JPG.
+
+| File | ID foto Pexels |
+|---|---|
+| hero, hero-mobile | 34637957 |
+| about | 8961133 |
+| cta | 2314022 |
+| svc-gedung / baja / pondasi / ded / audit / pbg | 14169558 / 29274538 / 2314022 / 8482821 / 1216589 / 8482865 |
+| prj-kantor / gudang / rs / rumah / pabrik / tower | 37293743 / 20507715 / 9741487 / 40252144 / 17180396 / 7121536 |

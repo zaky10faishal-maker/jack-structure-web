@@ -1,14 +1,17 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Barlow: font bernuansa industri/teknik — cocok untuk konsultan struktur */
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif;
 
   /* Charcoal hangat — mengikuti abu-abu gelap pada logo */
   --color-ink-950: #121110;
   --color-ink-900: #1c1a18;
   --color-ink-800: #292624;
   --color-ink-700: #3d3936;
+  --color-ink-500: #6b645e;
+  --color-paper: #f5f2ee;
   /* Oranye — warna utama logo */
   --color-brand-50: #fff6eb;
   --color-brand-100: #ffe8cc;
@@ -20,73 +23,62 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  @apply bg-white text-slate-700 antialiased;
+  @apply bg-white font-sans text-[17px] text-ink-700 antialiased;
 }
 
-/* Grid ala kertas blueprint */
-.blueprint {
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-.blueprint-light {
-  background-image:
-    linear-gradient(rgb(11 27 51 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(11 27 51 / 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
 }
 
 @layer components {
-.container-x {
-  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Label kecil di atas judul section */
+  .kicker {
+    @apply inline-flex items-center gap-2.5 text-sm font-semibold tracking-[0.14em] text-brand-600 uppercase;
+  }
+  .kicker::before {
+    content: '';
+    @apply h-2.5 w-2.5 bg-brand-500;
+  }
+
+  .h-section {
+    @apply font-display text-4xl leading-[1.02] font-bold text-ink-900 uppercase sm:text-5xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-6 py-3.5 text-[15px] font-semibold tracking-wide uppercase transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
+  }
+  .btn-primary {
+    @apply bg-brand-500 text-white hover:bg-brand-600;
+  }
+  .btn-outline-light {
+    @apply border border-white/40 text-white hover:border-white hover:bg-white hover:text-ink-900;
+  }
+  .btn-dark {
+    @apply bg-ink-900 text-white hover:bg-ink-700;
+  }
 }
 
-.eyebrow {
-  @apply inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.2em] text-brand-600 uppercase;
-}
-.eyebrow::before {
-  content: '';
-  @apply h-px w-8 bg-current;
-}
-
-.btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
-}
-.btn-primary {
-  @apply bg-brand-500 text-white shadow-lg shadow-brand-500/25 hover:bg-brand-600;
-}
-.btn-ghost {
-  @apply border border-white/20 text-white hover:bg-white/10;
-}
-.btn-dark {
-  @apply bg-ink-900 text-white hover:bg-ink-800;
-}
-}
-
-/* Animasi muncul saat di-scroll */
+/* Animasi muncul saat di-scroll (halus) */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 details summary::-webkit-details-marker {

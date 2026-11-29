@@ -18,266 +18,165 @@ const initials = (n: string) =>
 
   <main>
     <!-- ============ HERO ============ -->
-    <section class="relative overflow-hidden bg-ink-950 text-white">
-      <div class="blueprint absolute inset-0"></div>
-      <div class="absolute -top-40 -right-40 h-[36rem] w-[36rem] rounded-full bg-brand-500/15 blur-3xl"></div>
-      <div class="absolute -bottom-48 -left-32 h-[30rem] w-[30rem] rounded-full bg-brand-600/10 blur-3xl"></div>
+    <section class="relative isolate overflow-hidden bg-ink-950 text-white">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/images/hero-mobile.webp" />
+        <img src="/images/hero.webp" alt="Gedung beton bertingkat dalam tahap konstruksi dengan tower crane" width="2000" height="1250" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_center]" />
+      </picture>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950/95 via-ink-950/75 to-ink-950/0"></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent"></div>
 
-      <div class="container-x relative grid items-center gap-14 pt-32 pb-20 lg:grid-cols-12 lg:pt-40 lg:pb-28">
-        <div class="lg:col-span-7">
-          <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/80">
-            <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_0_4px_rgba(52,211,153,0.2)]"></span>
-            Menerima proyek baru · seluruh Indonesia
-          </p>
-          <h1 class="mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-            Struktur yang aman,<br />
-            <span class="bg-gradient-to-r from-brand-400 to-brand-100 bg-clip-text text-transparent">efisien,</span> dan siap dibangun.
+      <div class="container-x pt-20 pb-16 sm:pt-28 lg:pt-32 lg:pb-24">
+        <div class="max-w-2xl">
+          <p class="kicker !text-brand-400">Konsultan Struktur Bangunan</p>
+          <h1 class="mt-5 font-display text-[2.9rem] leading-[0.95] font-bold uppercase sm:text-7xl lg:text-[5.5rem]">
+            Hitungan tepat,<br />bangunan <span class="text-brand-500">kokoh.</span>
           </h1>
-          <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
             Kami menghitung kekuatan pondasi, kolom, balok, dan atap bangunan Anda, lalu menyerahkannya dalam bentuk
             laporan dan gambar kerja yang mudah dipahami kontraktor serta siap untuk pengurusan izin (PBG).
           </p>
           <div class="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href={waLink()} target="_blank" rel="noopener" class="btn btn-primary">
-              <Icon name="whatsapp" class="h-5 w-5" /> Konsultasi via WhatsApp
+              <Icon name="whatsapp" class="h-5 w-5" /> Konsultasi Gratis
             </a>
-            <a href="#harga" class="btn btn-ghost">Lihat Paket Harga <Icon name="arrow" class="h-4 w-4" /></a>
-          </div>
-          <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60">
-            <li class="flex items-center gap-2"><Icon name="check" class="h-4 w-4 text-brand-400" /> Sesuai SNI terbaru</li>
-            <li class="flex items-center gap-2"><Icon name="check" class="h-4 w-4 text-brand-400" /> Siap untuk PBG / SLF</li>
-            <li class="flex items-center gap-2"><Icon name="check" class="h-4 w-4 text-brand-400" /> Penawaran dalam 24 jam</li>
-          </ul>
-        </div>
-
-        <!-- Ilustrasi rangka struktur -->
-        <div class="relative lg:col-span-5">
-          <div class="relative rounded-3xl border border-white/10 bg-white/[0.03] p-6 shadow-2xl backdrop-blur-sm">
-            <div class="flex items-center justify-between font-mono text-[11px] text-white/50">
-              <span></span><span>PORTAL FRAME · SNI 1726:2019</span>
-            </div>
-            <svg viewBox="0 0 400 320" class="mt-4 w-full" role="img" aria-label="Ilustrasi rangka struktur bangunan bertingkat">
-              <defs>
-                <linearGradient id="col" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0" stop-color="#ffa633" /><stop offset="1" stop-color="#dc7600" />
-                </linearGradient>
-              </defs>
-              <g stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 5">
-                <line x1="60" y1="20" x2="60" y2="290" /><line x1="160" y1="20" x2="160" y2="290" />
-                <line x1="260" y1="20" x2="260" y2="290" /><line x1="340" y1="20" x2="340" y2="290" />
-              </g>
-              <!-- balok -->
-              <g fill="#ffffff" fill-opacity="0.85">
-                <rect x="52" y="56" width="296" height="10" rx="2" />
-                <rect x="52" y="126" width="296" height="10" rx="2" />
-                <rect x="52" y="196" width="296" height="10" rx="2" />
-              </g>
-              <!-- kolom -->
-              <g fill="url(#col)">
-                <rect x="54" y="56" width="12" height="214" rx="2" /><rect x="154" y="56" width="12" height="214" rx="2" />
-                <rect x="254" y="56" width="12" height="214" rx="2" /><rect x="334" y="56" width="12" height="214" rx="2" />
-              </g>
-              <!-- pondasi -->
-              <g fill="#8a817a" fill-opacity="0.7">
-                <rect x="40" y="270" width="40" height="14" rx="2" /><rect x="140" y="270" width="40" height="14" rx="2" />
-                <rect x="240" y="270" width="40" height="14" rx="2" /><rect x="320" y="270" width="40" height="14" rx="2" />
-              </g>
-              <line x1="20" y1="284" x2="380" y2="284" stroke="rgba(255,255,255,0.35)" />
-              <!-- garis dimensi -->
-              <g stroke="#ffa633" stroke-width="1" fill="#ffa633" font-family="JetBrains Mono, monospace" font-size="10">
-                <line x1="60" y1="306" x2="160" y2="306" /><line x1="60" y1="300" x2="60" y2="312" /><line x1="160" y1="300" x2="160" y2="312" />
-                <text x="96" y="302" stroke="none">6.00 m</text>
-                <line x1="372" y1="61" x2="372" y2="131" /><line x1="366" y1="61" x2="378" y2="61" /><line x1="366" y1="131" x2="378" y2="131" />
-              </g>
-              <!-- beban -->
-              <g stroke="#f87171" stroke-width="1.4" fill="none">
-                {[90, 130, 200, 230, 300].map((x) => <path d={`M${x} 18v28m-4 -6l4 6 4-6`} />)}
-              </g>
-            </svg>
-            <div class="mt-4 grid grid-cols-3 gap-3 text-center">
-              <div class="rounded-xl bg-white/5 p-3"><p class="font-mono text-[10px] text-white/50">DRIFT</p><p class="text-sm font-semibold text-emerald-400">0,62% ✓</p></div>
-              <div class="rounded-xl bg-white/5 p-3"><p class="font-mono text-[10px] text-white/50">RASIO</p><p class="text-sm font-semibold text-emerald-400">0,84 ✓</p></div>
-              <div class="rounded-xl bg-white/5 p-3"><p class="font-mono text-[10px] text-white/50">KDS</p><p class="text-sm font-semibold text-brand-400">D</p></div>
-            </div>
-          </div>
-          <div class="absolute -top-6 -left-4 hidden rounded-2xl bg-white p-4 text-ink-900 shadow-xl sm:block">
-            <p class="text-2xl font-extrabold">{years}+ tahun</p>
-            <p class="text-xs text-slate-500">pengalaman perencanaan struktur</p>
+            <a href="#layanan" class="btn btn-outline-light">Lihat Layanan</a>
           </div>
         </div>
       </div>
+
+      <!-- Statistik di dasar hero -->
+      <div class="relative border-t border-white/15 bg-ink-950/60 backdrop-blur-sm">
+        <dl class="container-x grid grid-cols-2 lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <div class:list={['flex flex-col-reverse py-6 lg:py-8', i % 2 === 1 && 'border-l border-white/15 pl-6', i >= 2 && 'border-t border-white/15 lg:border-t-0', i === 2 && 'lg:border-l lg:pl-6']}>
+              <dt class="mt-1 text-sm text-white/60">{s.label}</dt>
+              <dd class="font-display text-4xl font-bold text-white sm:text-5xl">
+                <span data-count={s.value} data-decimals={s.decimals ?? 0}>{s.value.toLocaleString('id-ID')}</span><span class="text-brand-500">{s.suffix}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
 
-    <!-- ============ STATISTIK ============ -->
-    <section class="relative z-10 -mt-px border-b border-slate-200 bg-white">
-      <div class="container-x grid grid-cols-2 divide-slate-200 lg:grid-cols-4 lg:divide-x">
-        {stats.map((s) => (
-          <div class="px-4 py-10 text-center lg:py-12">
-            <p class="text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
-              <span data-count={s.value} data-decimals={s.decimals ?? 0}>{s.value.toLocaleString('id-ID')}</span>{s.suffix}
-            </p>
-            <p class="mt-2 text-sm text-slate-500">{s.label}</p>
+    <!-- ============ TENTANG ============ -->
+    <section id="tentang" class="py-20 lg:py-28">
+      <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div class="reveal relative">
+          <div class="absolute -bottom-4 -left-4 h-2/3 w-2/3 bg-brand-500 sm:-bottom-6 sm:-left-6"></div>
+          <img src="/images/about.webp" alt="Engineer meninjau gambar kerja di lokasi proyek" width="1000" height="1250" loading="lazy" class="relative aspect-[4/5] w-full object-cover" />
+          <div class="absolute right-0 bottom-0 bg-ink-900 px-6 py-5 text-white sm:px-8 sm:py-6">
+            <p class="font-display text-5xl leading-none font-bold text-brand-500">{years}+</p>
+            <p class="mt-1 text-sm text-white/70">Tahun pengalaman</p>
           </div>
-        ))}
+        </div>
+
+        <div class="reveal">
+          <p class="kicker">Tentang Kami</p>
+          <h2 class="h-section mt-4">Mitra perencanaan struktur yang bisa Anda andalkan</h2>
+          <p class="mt-6 leading-relaxed">
+            Sejak {company.founded}, {company.legalName} membantu pemilik bangunan, developer, dan kontraktor memastikan
+            bangunannya aman tanpa boros material. Setiap perhitungan dikerjakan dan diperiksa oleh engineer bersertifikat,
+            mengacu pada standar SNI terbaru.
+          </p>
+          <ul class="mt-8 grid gap-5 sm:grid-cols-2">
+            {advantages.map((a) => (
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center bg-brand-500 text-white"><Icon name="check" class="h-4 w-4" /></span>
+                <span><strong class="block font-semibold text-ink-900">{a.title}</strong><span class="text-[15px] text-ink-500">{a.desc}</span></span>
+              </li>
+            ))}
+          </ul>
+          <a href={waLink()} target="_blank" rel="noopener" class="btn btn-dark mt-10">Diskusikan Proyek Anda <Icon name="arrow" class="h-4 w-4" /></a>
+        </div>
       </div>
     </section>
 
     <!-- ============ KLIEN ============ -->
-    <section class="bg-slate-50 py-10">
-      <div class="container-x flex flex-col items-center gap-6 lg:flex-row lg:justify-between">
-        <p class="shrink-0 text-sm font-medium text-slate-500">Dipercaya oleh developer & kontraktor:</p>
-        <ul class="flex flex-wrap justify-center gap-x-10 gap-y-4">
-          {clients.map((c) => <li class="text-lg font-bold tracking-tight text-slate-400">{c}</li>)}
+    <section class="border-y border-ink-900/10 bg-paper py-8">
+      <div class="container-x flex flex-col items-center gap-5 lg:flex-row lg:justify-between">
+        <p class="shrink-0 text-sm font-semibold tracking-wide text-ink-500 uppercase">Dipercaya oleh</p>
+        <ul class="flex flex-wrap justify-center gap-x-10 gap-y-3">
+          {clients.map((c) => <li class="font-display text-xl font-semibold tracking-wide text-ink-500/70 uppercase">{c}</li>)}
         </ul>
       </div>
     </section>
 
     <!-- ============ LAYANAN ============ -->
-    <section id="layanan" class="py-24 lg:py-32">
+    <section id="layanan" class="py-20 lg:py-28">
       <div class="container-x">
-        <div class="reveal grid gap-6 lg:grid-cols-2 lg:items-end">
-          <div>
-            <p class="eyebrow">Layanan</p>
-            <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">Solusi struktur lengkap, dari konsep sampai izin terbit.</h2>
+        <div class="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="kicker">Layanan Kami</p>
+            <h2 class="h-section mt-4">Dari pondasi sampai atap, semua kami hitung</h2>
           </div>
-          <p class="text-lg text-slate-600 lg:text-right">Satu tim untuk analisis, desain, gambar kerja, hingga pendampingan dokumen perizinan bangunan Anda.</p>
+          <p class="max-w-md text-ink-500">Satu tim untuk analisis, desain, gambar kerja, hingga dokumen pendukung perizinan bangunan Anda.</p>
         </div>
 
-        <div class="mt-14 grid gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
-            <article class="reveal group relative bg-white p-8 transition hover:bg-slate-50" style={`transition-delay:${i * 60}ms`}>
-              <span class="absolute top-8 right-8 font-mono text-xs text-slate-300">0{i + 1}</span>
-              <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-ink-900 text-brand-400 transition group-hover:bg-brand-500 group-hover:text-white">
-                <Icon name={s.icon} />
+            <article class="reveal group flex flex-col border border-ink-900/10 bg-white transition hover:-translate-y-1 hover:shadow-xl" style={`transition-delay:${(i % 3) * 70}ms`}>
+              <div class="relative overflow-hidden">
+                <img src={s.image} alt={s.title} width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" />
+                <span class="absolute bottom-0 left-0 flex h-14 w-14 items-center justify-center bg-brand-500 text-white"><Icon name={s.icon} class="h-7 w-7" /></span>
               </div>
-              <h3 class="mt-6 text-lg font-bold text-ink-900">{s.title}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-slate-600">{s.desc}</p>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="text-2xl font-bold text-ink-900 uppercase">{s.title}</h3>
+                <p class="mt-3 flex-1 text-[15px] leading-relaxed text-ink-500">{s.desc}</p>
+                <a href={waLink(`Halo Jack Structure, saya ingin tanya layanan ${s.title}.`)} target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-brand-600 uppercase hover:text-brand-700">
+                  Tanya layanan ini <Icon name="arrow" class="h-4 w-4 transition group-hover:translate-x-1" />
+                </a>
+              </div>
             </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ KEUNGGULAN ============ -->
-    <section class="relative overflow-hidden bg-ink-900 py-24 text-white lg:py-32">
-      <div class="blueprint absolute inset-0 opacity-60"></div>
-      <div class="container-x relative grid gap-14 lg:grid-cols-2 lg:items-center">
-        <div class="reveal">
-          <p class="eyebrow !text-brand-400">Mengapa Jack Structure</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Hitungan presisi untuk bangunan yang tahan lama.</h2>
-          <p class="mt-5 text-lg text-white/70">
-            Kesalahan struktur mahal untuk diperbaiki. Kami memastikan setiap elemen dihitung dengan benar,
-            efisien secara biaya, dan mudah dieksekusi oleh tim lapangan.
-          </p>
-          <a href={waLink()} target="_blank" rel="noopener" class="btn btn-primary mt-8">Diskusikan Proyek Anda</a>
-        </div>
-        <div class="grid gap-4 sm:grid-cols-2">
-          {advantages.map((a, i) => (
-            <div class="reveal rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm" style={`transition-delay:${i * 80}ms`}>
-              <div class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-500/15 text-brand-400"><Icon name="check" class="h-5 w-5" /></div>
-              <h3 class="mt-4 font-bold">{a.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-white/65">{a.desc}</p>
-            </div>
           ))}
         </div>
       </div>
     </section>
 
     <!-- ============ PROSES ============ -->
-    <section id="proses" class="blueprint-light py-24 lg:py-32">
+    <section id="proses" class="bg-ink-900 py-20 text-white lg:py-28">
       <div class="container-x">
-        <div class="reveal mx-auto max-w-2xl text-center">
-          <p class="eyebrow justify-center">Alur Kerja</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">Proses sederhana, hasil terukur.</h2>
+        <div class="reveal max-w-2xl">
+          <p class="kicker !text-brand-400">Alur Kerja</p>
+          <h2 class="h-section mt-4 !text-white">5 langkah sederhana, tanpa ribet</h2>
         </div>
-        <ol class="relative mt-16 grid gap-8 md:grid-cols-5">
-          <div class="absolute top-6 right-[10%] left-[10%] hidden h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent md:block"></div>
+        <ol class="mt-14 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
           {process.map((p, i) => (
-            <li class="reveal relative text-center" style={`transition-delay:${i * 90}ms`}>
-              <span class="relative mx-auto flex h-12 w-12 items-center justify-center rounded-full border-4 border-white bg-ink-900 font-mono text-sm font-medium text-brand-400 shadow-md">{p.step}</span>
-              <h3 class="mt-5 font-bold text-ink-900">{p.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-600">{p.desc}</p>
+            <li class="reveal bg-ink-900 p-6 lg:p-7" style={`transition-delay:${i * 70}ms`}>
+              <span class="font-display text-6xl leading-none font-bold text-brand-500">{p.step}</span>
+              <h3 class="mt-5 text-2xl font-semibold uppercase">{p.title}</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-white/65">{p.desc}</p>
             </li>
           ))}
         </ol>
       </div>
     </section>
 
-    <!-- ============ HARGA ============ -->
-    <section id="harga" class="bg-slate-50 py-24 lg:py-32">
-      <div class="container-x">
-        <div class="reveal mx-auto max-w-2xl text-center">
-          <p class="eyebrow justify-center">Paket Harga</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">Harga transparan, tanpa biaya tersembunyi.</h2>
-          <p class="mt-4 text-slate-600">Harga final menyesuaikan luas, jumlah lantai, dan kompleksitas proyek. Konsultasi awal gratis.</p>
-        </div>
-
-        <div class="mt-16 grid gap-6 lg:grid-cols-3 lg:items-stretch">
-          {pricing.map((p) => (
-            <div class:list={[
-              'reveal relative flex flex-col rounded-3xl p-8',
-              p.featured ? 'bg-ink-900 text-white shadow-2xl shadow-ink-900/30 lg:-my-4 lg:py-12' : 'border border-slate-200 bg-white',
-            ]}>
-              {p.featured && <span class="absolute -top-3 left-8 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-white">Paling populer</span>}
-              <h3 class:list={['text-lg font-bold', p.featured ? 'text-white' : 'text-ink-900']}>{p.name}</h3>
-              <p class:list={['mt-1 text-sm', p.featured ? 'text-white/60' : 'text-slate-500']}>{p.note}</p>
-              <p class="mt-6 flex items-baseline gap-1">
-                {p.unit && <span class:list={['text-lg font-semibold', p.featured ? 'text-white/70' : 'text-slate-500']}>Rp</span>}
-                <span class:list={['text-5xl font-extrabold tracking-tight', p.featured ? 'text-white' : 'text-ink-900']}>{p.price}</span>
-                {p.unit && <span class:list={['text-lg font-semibold', p.featured ? 'text-white/70' : 'text-slate-500']}>{p.unit}</span>}
-              </p>
-              <ul class="mt-8 flex-1 space-y-3 text-sm">
-                {p.features.map((f) => (
-                  <li class="flex gap-3"><Icon name="check" class:list={['h-5 w-5 shrink-0', p.featured ? 'text-brand-400' : 'text-brand-600']} />{f}</li>
-                ))}
-              </ul>
-              <p class:list={['mt-8 border-t pt-5 font-mono text-xs', p.featured ? 'border-white/10 text-white/60' : 'border-slate-200 text-slate-500']}>⏱ {p.duration}</p>
-              <a
-                href={waLink(`Halo Jack Structure, saya tertarik dengan paket ${p.name}.`)}
-                target="_blank" rel="noopener"
-                class:list={['btn mt-5 w-full', p.featured ? 'btn-primary' : 'btn-dark']}
-              >{p.price === 'Custom' ? 'Minta Penawaran' : `Pilih ${p.name}`}</a>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
     <!-- ============ PORTOFOLIO ============ -->
-    <section id="portofolio" class="py-24 lg:py-32">
+    <section id="portofolio" class="py-20 lg:py-28">
       <div class="container-x">
         <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="eyebrow">Portofolio</p>
-            <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">Proyek pilihan kami.</h2>
+            <p class="kicker">Portofolio</p>
+            <h2 class="h-section mt-4">Proyek yang telah kami tangani</h2>
           </div>
-          <a href={waLink('Halo, saya ingin melihat portofolio lengkap Jack Structure.')} target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-semibold text-ink-900 hover:text-brand-600">
-            Minta portofolio lengkap <Icon name="arrow" class="h-4 w-4" />
-          </a>
+          <a href={waLink('Halo, saya ingin melihat portofolio lengkap Jack Structure.')} target="_blank" rel="noopener" class="btn btn-dark self-start sm:self-auto">Portofolio Lengkap</a>
         </div>
 
-        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => (
-            <article class="reveal group overflow-hidden rounded-3xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl" style={`transition-delay:${(i % 3) * 80}ms`}>
-              <!-- Placeholder visual: ganti dengan foto proyek asli -->
-              <div class:list={['blueprint relative aspect-[4/3] overflow-hidden bg-gradient-to-br to-ink-950 bg-ink-900', p.tone]}>
-                <svg viewBox="0 0 200 150" class="absolute inset-0 h-full w-full opacity-70 transition duration-500 group-hover:scale-105" aria-hidden="true">
-                  <g fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2">
-                    <path d={`M30 130V${60 - (i % 3) * 10}h${60 + (i % 2) * 20}v${70 + (i % 3) * 10}`} />
-                    <path d={`M${110 + (i % 2) * 10} 130V80h55v50`} />
-                    {[0, 1, 2, 3].map((k) => <path d={`M30 ${130 - (k + 1) * 16}h${60 + (i % 2) * 20}`} stroke-dasharray="2 3" />)}
-                    <path d="M15 130h170" stroke="rgba(248,143,0,0.95)" />
-                  </g>
-                </svg>
-                <span class="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink-900">{p.category}</span>
-                <span class="absolute right-4 bottom-4 font-mono text-xs text-white/70">{p.year}</span>
-              </div>
-              <div class="p-6">
-                <h3 class="font-bold text-ink-900">{p.title}</h3>
-                <div class="mt-3 flex items-center justify-between text-sm text-slate-500">
-                  <span class="flex items-center gap-1.5"><Icon name="pin" class="h-4 w-4" />{p.location}</span>
-                  <span class="font-mono text-xs">{p.area}</span>
-                </div>
+            <article class:list={['reveal group relative overflow-hidden bg-ink-900', i === 0 && 'lg:col-span-2 lg:row-span-2']} style={`transition-delay:${(i % 3) * 70}ms`}>
+              <img src={p.image} alt={p.title} width="900" height="675" loading="lazy" class="aspect-[4/3] h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent"></div>
+              <span class="absolute top-4 left-4 bg-brand-500 px-3 py-1 text-xs font-semibold tracking-wider text-white uppercase">{p.category}</span>
+              <div class="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
+                <h3 class:list={['font-bold uppercase', i === 0 ? 'text-3xl sm:text-4xl' : 'text-2xl']}>{p.title}</h3>
+                <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/75">
+                  <span class="flex items-center gap-1.5"><Icon name="pin" class="h-4 w-4 text-brand-400" />{p.location}</span>
+                  <span>{p.area}</span>
+                  <span>{p.year}</span>
+                </p>
               </div>
             </article>
           ))}
@@ -285,30 +184,64 @@ const initials = (n: string) =>
       </div>
     </section>
 
-    <!-- ============ TENTANG / TIM ============ -->
-    <section id="tentang" class="bg-slate-50 py-24 lg:py-32">
-      <div class="container-x grid gap-14 lg:grid-cols-12">
-        <div class="reveal lg:col-span-5">
-          <p class="eyebrow">Tentang Kami</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">Engineer bersertifikat di balik setiap perhitungan.</h2>
-          <p class="mt-5 leading-relaxed text-slate-600">
-            Berdiri sejak {company.founded}, {company.legalName} adalah konsultan perencanaan struktur yang berfokus pada
-            keamanan, efisiensi, dan kemudahan pelaksanaan. Kami melayani proyek perorangan hingga korporasi di berbagai kota di Indonesia.
-          </p>
-          <dl class="mt-8 grid grid-cols-2 gap-4">
-            <div class="rounded-2xl bg-white p-5 shadow-sm"><dt class="text-xs text-slate-500">Badan usaha</dt><dd class="mt-1 font-semibold text-ink-900">PT resmi · NIB terdaftar</dd></div>
-            <div class="rounded-2xl bg-white p-5 shadow-sm"><dt class="text-xs text-slate-500">Software</dt><dd class="mt-1 font-semibold text-ink-900">ETABS · SAP2000 · SAFE</dd></div>
-          </dl>
+    <!-- ============ HARGA ============ -->
+    <section id="harga" class="bg-paper py-20 lg:py-28">
+      <div class="container-x">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="kicker">Paket Harga</p>
+          <h2 class="h-section mt-4">Harga jelas sejak awal</h2>
+          <p class="mt-4 text-ink-500">Harga final menyesuaikan luas, jumlah lantai, dan tingkat kerumitan proyek. Konsultasi awal gratis.</p>
         </div>
-        <div class="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-3">
+          {pricing.map((p) => (
+            <div class:list={[
+              'reveal relative flex flex-col bg-white p-8 border-t-[6px]',
+              p.featured ? 'border-brand-500 shadow-2xl shadow-ink-900/10' : 'border-ink-900/15',
+            ]}>
+              {p.featured && <span class="absolute top-6 right-6 bg-brand-50 px-2.5 py-1 text-xs font-semibold tracking-wider text-brand-700 uppercase">Paling dipilih</span>}
+              <h3 class="text-3xl font-bold text-ink-900 uppercase">{p.name}</h3>
+              <p class="mt-1 text-sm text-ink-500">{p.note}</p>
+              <p class="mt-6 flex items-baseline gap-1.5 border-b border-ink-900/10 pb-6 text-ink-900">
+                {p.unit && <span class="text-lg font-semibold text-ink-500">Rp</span>}
+                <span class="font-display text-6xl font-bold">{p.price}</span>
+                {p.unit && <span class="text-lg font-semibold text-ink-500">{p.unit}</span>}
+              </p>
+              <ul class="mt-6 flex-1 space-y-3 text-[15px]">
+                {p.features.map((f) => (
+                  <li class="flex gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-brand-500" />{f}</li>
+                ))}
+              </ul>
+              <p class="mt-8 flex items-center gap-2 text-sm text-ink-500"><Icon name="clock" class="h-4 w-4" /> {p.duration}</p>
+              <a
+                href={waLink(`Halo Jack Structure, saya tertarik dengan paket ${p.name}.`)}
+                target="_blank" rel="noopener"
+                class:list={['btn mt-5 w-full', p.featured ? 'btn-primary' : 'btn-dark']}
+              >{p.price === 'Custom' ? 'Minta Penawaran' : `Pilih Paket ${p.name}`}</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TIM ============ -->
+    <section class="py-20 lg:py-28">
+      <div class="container-x grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div class="reveal lg:sticky lg:top-32 lg:col-span-4">
+          <p class="kicker">Tim Ahli</p>
+          <h2 class="h-section mt-4">Dikerjakan engineer bersertifikat</h2>
+          <p class="mt-5 leading-relaxed text-ink-500">Bukan sekadar software. Setiap laporan diperiksa ulang oleh tenaga ahli yang memegang sertifikat kompetensi (SKK).</p>
+          <p class="mt-6 text-sm font-semibold text-ink-900">Software: ETABS · SAP2000 · SAFE · AutoCAD · Revit</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:col-span-8">
           {team.map((m, i) => (
-            <div class="reveal flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6" style={`transition-delay:${i * 80}ms`}>
-              <!-- Ganti dengan foto: <img src="/team/nama.jpg" class="h-14 w-14 rounded-full object-cover" /> -->
-              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-ink-700 to-ink-950 font-bold text-brand-400">{initials(m.name)}</div>
+            <div class="reveal flex items-center gap-5 border border-ink-900/10 p-6" style={`transition-delay:${i * 70}ms`}>
+              <!-- Ganti dengan foto: <img src="/team/nama.jpg" class="h-16 w-16 object-cover" /> -->
+              <div class="flex h-16 w-16 shrink-0 items-center justify-center bg-ink-900 font-display text-2xl font-bold text-brand-500">{initials(m.name)}</div>
               <div>
-                <h3 class="font-bold text-ink-900">{m.name}</h3>
-                <p class="text-sm text-brand-600">{m.role}</p>
-                <p class="mt-2 text-xs text-slate-500">{m.cert}</p>
+                <h3 class="text-xl font-bold text-ink-900">{m.name}</h3>
+                <p class="text-sm font-semibold text-brand-600">{m.role}</p>
+                <p class="mt-1 text-sm text-ink-500">{m.cert}</p>
               </div>
             </div>
           ))}
@@ -317,20 +250,19 @@ const initials = (n: string) =>
     </section>
 
     <!-- ============ TESTIMONI ============ -->
-    <section class="py-24 lg:py-32">
+    <section class="bg-paper py-20 lg:py-28">
       <div class="container-x">
-        <div class="reveal mx-auto max-w-2xl text-center">
-          <p class="eyebrow justify-center">Testimoni</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">Apa kata klien kami.</h2>
+        <div class="reveal max-w-2xl">
+          <p class="kicker">Testimoni</p>
+          <h2 class="h-section mt-4">Kata mereka tentang kami</h2>
         </div>
-        <div class="mt-14 grid gap-6 lg:grid-cols-3">
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
           {testimonials.map((t, i) => (
-            <figure class="reveal flex flex-col rounded-3xl border border-slate-200 p-8" style={`transition-delay:${i * 80}ms`}>
-              <Icon name="quote" class="h-8 w-8 text-brand-500" />
-              <blockquote class="mt-5 flex-1 leading-relaxed text-slate-700">“{t.quote}”</blockquote>
-              <figcaption class="mt-6 border-t border-slate-100 pt-5">
-                <p class="font-bold text-ink-900">{t.name}</p>
-                <p class="text-sm text-slate-500">{t.role}</p>
+            <figure class="reveal flex flex-col border-l-4 border-brand-500 bg-white p-8" style={`transition-delay:${i * 70}ms`}>
+              <blockquote class="flex-1 text-lg leading-relaxed text-ink-900">“{t.quote}”</blockquote>
+              <figcaption class="mt-6">
+                <p class="font-semibold text-ink-900">{t.name}</p>
+                <p class="text-sm text-ink-500">{t.role}</p>
               </figcaption>
             </figure>
           ))}
@@ -339,23 +271,23 @@ const initials = (n: string) =>
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section id="faq" class="bg-slate-50 py-24 lg:py-32">
+    <section id="faq" class="py-20 lg:py-28">
       <div class="container-x grid gap-12 lg:grid-cols-12">
         <div class="reveal lg:col-span-4">
-          <p class="eyebrow">FAQ</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">Pertanyaan yang sering diajukan.</h2>
-          <p class="mt-4 text-slate-600">Belum menemukan jawabannya? <a href={waLink()} target="_blank" rel="noopener" class="font-semibold text-brand-600 underline underline-offset-4">Tanya langsung engineer kami.</a></p>
+          <p class="kicker">FAQ</p>
+          <h2 class="h-section mt-4">Pertanyaan umum</h2>
+          <p class="mt-4 text-ink-500">Belum menemukan jawabannya? <a href={waLink()} target="_blank" rel="noopener" class="font-semibold text-brand-600 underline underline-offset-4">Tanya langsung engineer kami.</a></p>
         </div>
-        <div class="space-y-3 lg:col-span-8">
+        <div class="divide-y divide-ink-900/10 border-y border-ink-900/10 lg:col-span-8">
           {faqs.map((f, i) => (
-            <details class="reveal group rounded-2xl border border-slate-200 bg-white px-6 open:shadow-sm" open={i === 0}>
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-ink-900">
+            <details class="reveal group" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold text-ink-900">
                 {f.q}
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 transition group-open:rotate-45 group-open:bg-brand-500 group-open:text-white">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center border border-ink-900/15 transition group-open:rotate-45 group-open:border-brand-500 group-open:bg-brand-500 group-open:text-white">
                   <Icon name="plus" class="h-4 w-4" />
                 </span>
               </summary>
-              <p class="pb-6 leading-relaxed text-slate-600">{f.a}</p>
+              <p class="pb-6 leading-relaxed text-ink-500">{f.a}</p>
             </details>
           ))}
         </div>
@@ -363,19 +295,17 @@ const initials = (n: string) =>
     </section>
 
     <!-- ============ CTA ============ -->
-    <section class="py-20">
-      <div class="container-x">
-        <div class="reveal relative overflow-hidden rounded-[2rem] bg-ink-900 px-6 py-16 text-center text-white sm:px-16">
-          <div class="blueprint absolute inset-0"></div>
-          <div class="absolute -top-24 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-brand-500/20 blur-3xl"></div>
-          <div class="relative mx-auto max-w-2xl">
-            <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Siap merencanakan struktur proyek Anda?</h2>
-            <p class="mt-4 text-lg text-white/70">Kirim gambar arsitektur Anda dan dapatkan penawaran dalam 1×24 jam, tanpa biaya konsultasi.</p>
-            <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href={waLink()} target="_blank" rel="noopener" class="btn btn-primary"><Icon name="whatsapp" class="h-5 w-5" /> Chat WhatsApp</a>
-              <a href={`mailto:${company.email}`} class="btn btn-ghost"><Icon name="mail" class="h-5 w-5" /> {company.email}</a>
-            </div>
-          </div>
+    <section class="relative isolate overflow-hidden bg-ink-950 py-20 text-white lg:py-24">
+      <img src="/images/cta.webp" alt="" width="2000" height="875" loading="lazy" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 via-ink-950/80 to-brand-700/60"></div>
+      <div class="container-x flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="font-display text-4xl leading-[1.02] font-bold uppercase sm:text-5xl">Punya rencana membangun?</h2>
+          <p class="mt-4 text-lg text-white/75">Kirim gambar arsitektur Anda. Kami balas dengan penawaran dalam 1×24 jam, gratis tanpa komitmen.</p>
+        </div>
+        <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <a href={waLink()} target="_blank" rel="noopener" class="btn btn-primary"><Icon name="whatsapp" class="h-5 w-5" /> Chat WhatsApp</a>
+          <a href={`mailto:${company.email}`} class="btn btn-outline-light"><Icon name="mail" class="h-5 w-5" /> Kirim Email</a>
         </div>
       </div>
     </section>
@@ -386,7 +316,7 @@ const initials = (n: string) =>
   <!-- Tombol WhatsApp melayang -->
   <a
     href={waLink()} target="_blank" rel="noopener" aria-label="Chat WhatsApp"
-    class="fixed right-5 bottom-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/20 transition hover:scale-105"
+    class="fixed right-5 bottom-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/25 transition hover:scale-105"
   >
     <Icon name="whatsapp" class="h-7 w-7" />
   </a>
