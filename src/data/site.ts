@@ -38,7 +38,8 @@ export const nav = [
 ];
 
 export const stats = [
-  { value: new Date().getFullYear() - company.founded, suffix: '+', label: 'Tahun pengalaman' },
+  // value 'years' dihitung otomatis dari company.founded saat halaman dirender
+  { value: 'years' as const, suffix: '+', label: 'Tahun pengalaman' },
   { value: 450, suffix: '+', label: 'Proyek selesai' },
   { value: 1.2, suffix: ' jt m²', label: 'Total luas terencana', decimals: 1 },
   { value: 12, suffix: '', label: 'Engineer bersertifikat' },
