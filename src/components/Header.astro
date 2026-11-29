@@ -1,7 +1,16 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { company, nav, waLink } from '../data/site';
+import { company, navHrefs, waLink } from '../data/site';
+import { content } from '../i18n/content';
+import { languages, langList, type Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = content[lang];
+const nav = t.nav.map((label, i) => ({ label, href: navHrefs[i] }));
 ---
 
 <!-- Bar info kontak -->
@@ -10,16 +19,27 @@ import { company, nav, waLink } from '../data/site';
     <a href={company.instagram} target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white"><Icon name="instagram" class="h-4 w-4 text-brand-500" />{company.instagramHandle}</a>
     <div class="flex items-center gap-6">
       <a href={`mailto:${company.email}`} class="flex items-center gap-2 hover:text-white"><Icon name="mail" class="h-4 w-4 text-brand-500" />{company.email}</a>
-      <a href={waLink()} target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white"><Icon name="whatsapp" class="h-4 w-4 text-brand-500" />{company.whatsappDisplay}</a>
+      <a href={waLink(t.wa.default)} target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white"><Icon name="whatsapp" class="h-4 w-4 text-brand-500" />{company.whatsappDisplay}</a>
+      <!-- Pilihan bahasa (desktop) -->
+      <nav class="flex items-center border-l border-white/15 pl-6" aria-label={t.ui.language}>
+        <Icon name="globe" class="mr-2 h-4 w-4 text-brand-500" />
+        {langList.map((l, i) => (
+          <>
+            {i > 0 && <span class="px-1.5 text-white/25">/</span>}
+            <a href={languages[l].path} hreflang={languages[l].htmlLang} lang={languages[l].htmlLang} aria-current={l === lang ? 'page' : undefined}
+               class:list={['font-semibold', l === lang ? 'text-brand-400' : 'hover:text-white']}>{languages[l].short}</a>
+          </>
+        ))}
+      </nav>
     </div>
   </div>
 </div>
 
 <header id="site-header" class="sticky top-0 z-50 border-b border-ink-900/10 bg-white transition-shadow duration-300">
   <div class="container-x flex h-20 items-center justify-between gap-6">
-    <Logo dark class="h-11 sm:h-[52px]" />
+    <Logo dark href={languages[lang].path} class="h-11 sm:h-[52px]" />
 
-    <nav class="hidden items-center gap-8 lg:flex" aria-label="Navigasi utama">
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Menu">
       {nav.map((item) => (
         <a href={item.href} class="relative py-2 text-[15px] font-semibold tracking-wide text-ink-900 uppercase after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand-500 after:transition hover:after:scale-x-100">
           {item.label}
@@ -28,14 +48,20 @@ import { company, nav, waLink } from '../data/site';
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href={waLink()} target="_blank" rel="noopener" class="btn btn-primary hidden md:inline-flex">
-        Konsultasi Gratis
+      <a href={waLink(t.wa.default)} target="_blank" rel="noopener" class="btn btn-primary hidden md:inline-flex">
+        {t.ui.cta}
+      </a>
+      <!-- Pilihan bahasa ringkas (HP, di samping tombol menu) -->
+      <a href={languages[lang === 'id' ? 'en' : lang === 'en' ? 'zh' : 'id'].path} class="inline-flex h-11 items-center gap-1.5 rounded-[3px] px-2 text-sm font-semibold text-ink-900 hover:bg-ink-900/5 md:hidden" aria-label={t.ui.language}>
+        <Icon name="globe" class="h-5 w-5 text-brand-500" />{languages[lang].short}
       </a>
       <button
         id="menu-btn"
         type="button"
         class="inline-flex h-11 w-11 items-center justify-center rounded-[3px] text-ink-900 hover:bg-ink-900/5 lg:hidden"
-        aria-label="Buka menu"
+        aria-label={t.ui.menuOpen}
+        data-label-open={t.ui.menuOpen}
+        data-label-close={t.ui.menuClose}
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
@@ -45,11 +71,18 @@ import { company, nav, waLink } from '../data/site';
   </div>
 
   <div id="mobile-menu" class="hidden border-t border-ink-900/10 bg-white lg:hidden">
-    <nav class="container-x flex flex-col py-3" aria-label="Navigasi seluler">
+    <nav class="container-x flex flex-col py-3" aria-label="Menu">
       {nav.map((item) => (
         <a href={item.href} class="border-b border-ink-900/5 py-3.5 text-base font-semibold tracking-wide text-ink-900 uppercase">{item.label}</a>
       ))}
-      <a href={waLink()} target="_blank" rel="noopener" class="btn btn-primary mt-4 mb-2">Konsultasi Gratis via WhatsApp</a>
+      <div class="flex items-center gap-2 py-4" aria-label={t.ui.language}>
+        <Icon name="globe" class="h-5 w-5 text-brand-500" />
+        {langList.map((l) => (
+          <a href={languages[l].path} hreflang={languages[l].htmlLang} lang={languages[l].htmlLang} aria-current={l === lang ? 'page' : undefined}
+             class:list={['rounded-[3px] border px-3 py-1.5 text-sm font-semibold', l === lang ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-900/15 text-ink-900']}>{languages[l].label}</a>
+        ))}
+      </div>
+      <a href={waLink(t.wa.default)} target="_blank" rel="noopener" class="btn btn-primary mb-2">{t.ui.ctaMobile}</a>
     </nav>
   </div>
 </header>
@@ -66,8 +99,8 @@ import { company, nav, waLink } from '../data/site';
   const setOpen = (open: boolean) => {
     menu.classList.toggle('hidden', !open);
     btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    btn.setAttribute('aria-label', (open ? btn.dataset.labelClose : btn.dataset.labelOpen) ?? '');
   };
   btn.addEventListener('click', () => setOpen(menu.classList.contains('hidden')));
-  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  menu.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
 </script>

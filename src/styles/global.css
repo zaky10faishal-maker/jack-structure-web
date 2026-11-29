@@ -2,8 +2,8 @@
 
 @theme {
   /* Barlow: font bernuansa industri/teknik — cocok untuk konsultan struktur */
-  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif;
+  --font-sans: 'Barlow', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', ui-sans-serif, sans-serif;
 
   /* Charcoal hangat — mengikuti abu-abu gelap pada logo */
   --color-ink-950: #121110;

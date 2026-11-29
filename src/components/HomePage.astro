@@ -1,0 +1,338 @@
+---
+// Halaman utama — dipakai oleh /, /en/, dan /zh/
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Icon from './Icon.astro';
+import {
+  company, waLink, statValues, serviceMeta, pricingMeta, projectImages,
+  team, testimonialImages, fieldUpdateImage,
+} from '../data/site';
+import { content } from '../i18n/content';
+import type { Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = content[lang];
+const wa = t.wa.default;
+
+const stats = statValues.map((s, i) => ({ ...s, label: t.stats[i] }));
+const services = t.services.map((s, i) => ({ ...s, ...serviceMeta[i] }));
+const pricing = t.pricing.map((p, i) => {
+  const m = pricingMeta[i];
+  return { ...p, featured: m.featured, price: m.price ? (lang === 'en' ? m.priceEn : lang === 'zh' ? m.priceZh : m.price) : null };
+});
+const projects = t.projects.map((p, i) => ({ ...p, image: projectImages[i] }));
+const testimonials = t.testimonials.map((x, i) => ({ ...x, ...testimonialImages[i] }));
+
+const initials = (n: string) =>
+  n.split(',')[0].split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
+---
+
+<Layout lang={lang}>
+  <Header lang={lang} />
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="relative isolate overflow-hidden bg-ink-950 text-white">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/images/hero-mobile.webp" />
+        <img src="/images/hero.webp" alt={t.ui.heroImgAlt} width="2000" height="1250" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_center]" />
+      </picture>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950/95 via-ink-950/75 to-ink-950/0"></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent"></div>
+
+      <div class="container-x pt-20 pb-16 sm:pt-28 lg:pt-32 lg:pb-24">
+        <div class="max-w-2xl">
+          <p class="kicker !text-brand-400">{t.ui.heroKicker}</p>
+          <h1 class="mt-5 font-display text-[2.9rem] leading-[0.95] font-bold uppercase sm:text-7xl lg:text-[5.5rem]">
+            {t.ui.heroTitle1}<br />{t.ui.heroTitle2}{lang !== 'zh' && ' '}<span class="text-brand-500">{t.ui.heroHighlight}</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{t.ui.heroDesc}</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href={waLink(wa)} target="_blank" rel="noopener" class="btn btn-primary">
+              <Icon name="whatsapp" class="h-5 w-5" /> {t.ui.cta}
+            </a>
+            <a href="#portofolio" class="btn btn-outline-light">{t.ui.heroBtn2}</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Poin utama di dasar hero -->
+      <div class="relative border-t border-white/15 bg-ink-950/60 backdrop-blur-sm">
+        <dl class="container-x grid grid-cols-2 lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <div class:list={['flex flex-col-reverse py-6 lg:py-8', i % 2 === 1 && 'border-l border-white/15 pl-6', i >= 2 && 'border-t border-white/15 lg:border-t-0', i === 2 && 'lg:border-l lg:pl-6']}>
+              <dt class="mt-1 text-sm text-white/60">{s.label}</dt>
+              <dd class="font-display text-4xl font-bold text-white sm:text-5xl">
+                {s.value !== undefined
+                  ? <><span data-count={s.value}>{s.value}</span><span class="text-brand-500">{s.suffix}</span></>
+                  : <span class="text-brand-500">{s.text}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ TENTANG ============ -->
+    <section id="tentang" class="py-20 lg:py-28">
+      <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div class="reveal relative">
+          <div class="absolute -bottom-4 -left-4 h-2/3 w-2/3 bg-brand-500 sm:-bottom-6 sm:-left-6"></div>
+          <img src="/images/about.webp" alt={t.ui.aboutImgAlt} width="1000" height="1250" loading="lazy" class="relative aspect-[4/5] w-full object-cover" />
+          <div class="absolute right-0 bottom-0 bg-ink-900 px-6 py-5 text-white sm:px-8 sm:py-6">
+            <p class="font-display text-5xl leading-none font-bold text-brand-500">SNI</p>
+            <p class="mt-1 text-sm text-white/70">{t.ui.aboutBadge}</p>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <p class="kicker">{t.ui.aboutKicker}</p>
+          <h2 class="h-section mt-4">{t.ui.aboutTitle}</h2>
+          <p class="mt-6 leading-relaxed">{t.ui.aboutDesc}</p>
+          <ul class="mt-8 grid gap-5 sm:grid-cols-2">
+            {t.advantages.map((a) => (
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center bg-brand-500 text-white"><Icon name="check" class="h-4 w-4" /></span>
+                <span><strong class="block font-semibold text-ink-900">{a.title}</strong><span class="text-[15px] text-ink-500">{a.desc}</span></span>
+              </li>
+            ))}
+          </ul>
+          <a href={waLink(wa)} target="_blank" rel="noopener" class="btn btn-dark mt-10">{t.ui.aboutBtn} <Icon name="arrow" class="h-4 w-4" /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LAYANAN ============ -->
+    <section id="layanan" class="bg-paper py-20 lg:py-28">
+      <div class="container-x">
+        <div class="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="kicker">{t.ui.servicesKicker}</p>
+            <h2 class="h-section mt-4">{t.ui.servicesTitle}</h2>
+          </div>
+          <p class="max-w-md text-ink-500">{t.ui.servicesDesc}</p>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s, i) => (
+            <article class="reveal group flex flex-col border border-ink-900/10 bg-white transition hover:-translate-y-1 hover:shadow-xl" style={`transition-delay:${(i % 3) * 70}ms`}>
+              <div class="relative overflow-hidden">
+                <img src={s.image} alt={s.title} width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" />
+                <span class="absolute bottom-0 left-0 flex h-14 w-14 items-center justify-center bg-brand-500 text-white"><Icon name={s.icon} class="h-7 w-7" /></span>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="text-2xl font-bold text-ink-900 uppercase">{s.title}</h3>
+                <p class="mt-3 flex-1 text-[15px] leading-relaxed text-ink-500">{s.desc}</p>
+                <a href={waLink(t.wa.service(s.title))} target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-brand-600 uppercase hover:text-brand-700">
+                  {t.ui.serviceAsk} <Icon name="arrow" class="h-4 w-4 transition group-hover:translate-x-1" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTOFOLIO ============ -->
+    <section id="portofolio" class="py-20 lg:py-28">
+      <div class="container-x">
+        <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-2xl">
+            <p class="kicker">{t.ui.portfolioKicker}</p>
+            <h2 class="h-section mt-4">{t.ui.portfolioTitle}</h2>
+            <p class="mt-4 text-ink-500">{t.ui.portfolioDesc}</p>
+          </div>
+          <a href={company.instagram} target="_blank" rel="noopener" class="btn btn-dark self-start sm:self-auto"><Icon name="instagram" class="h-5 w-5" /> {t.ui.portfolioBtn}</a>
+        </div>
+
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {projects.map((p, i) => (
+            <article class="reveal group overflow-hidden border border-ink-900/10 bg-white transition hover:-translate-y-1 hover:shadow-xl" style={`transition-delay:${(i % 4) * 60}ms`}>
+              <div class="relative overflow-hidden bg-[#faf7f1]">
+                <img src={p.image} alt={`${t.projectAlt} ${p.title}${p.location ? ' ' + p.location : ''}`} width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-contain transition duration-500 group-hover:scale-105" />
+                <span class="absolute top-3 left-3 bg-brand-500 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-white uppercase">{p.category}</span>
+              </div>
+              <div class="border-t border-ink-900/10 p-5">
+                <p class="text-xs font-semibold tracking-wider text-brand-600 uppercase">{t.ui.portfolioType}</p>
+                <h3 class="mt-1 text-xl font-bold text-ink-900 uppercase">{p.title}</h3>
+                {p.location && <p class="mt-1 flex items-center gap-1.5 text-sm text-ink-500"><Icon name="pin" class="h-4 w-4 text-brand-500" />{p.location}</p>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROSES ============ -->
+    <section id="proses" class="bg-ink-900 py-20 text-white lg:py-28">
+      <div class="container-x">
+        <div class="reveal max-w-2xl">
+          <p class="kicker !text-brand-400">{t.ui.processKicker}</p>
+          <h2 class="h-section mt-4 !text-white">{t.ui.processTitle}</h2>
+        </div>
+        <ol class="mt-14 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
+          {t.process.map((p, i) => (
+            <li class="reveal bg-ink-900 p-6 lg:p-7" style={`transition-delay:${i * 70}ms`}>
+              <span class="font-display text-6xl leading-none font-bold text-brand-500">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-5 text-2xl font-semibold uppercase">{p.title}</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-white/65">{p.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ HARGA ============ -->
+    <section id="harga" class="bg-paper py-20 lg:py-28">
+      <div class="container-x">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="kicker">{t.ui.pricingKicker}</p>
+          <h2 class="h-section mt-4">{t.ui.pricingTitle}</h2>
+          <p class="mt-4 text-ink-500">{t.ui.pricingDesc}</p>
+        </div>
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-3">
+          {pricing.map((p) => (
+            <div class:list={[
+              'reveal relative flex flex-col bg-white p-8 border-t-[6px]',
+              p.featured ? 'border-brand-500 shadow-2xl shadow-ink-900/10' : 'border-ink-900/15',
+            ]}>
+              {p.featured && <span class="absolute top-6 right-6 bg-brand-50 px-2.5 py-1 text-xs font-semibold tracking-wider text-brand-700 uppercase">{t.ui.popular}</span>}
+              <h3 class="text-3xl font-bold text-ink-900 uppercase">{p.name}</h3>
+              <p class="mt-1 text-sm text-ink-500">{p.note}</p>
+              <p class="mt-6 flex items-baseline gap-1.5 border-b border-ink-900/10 pb-6 text-ink-900">
+                {p.price && <span class="text-lg font-semibold text-ink-500">{t.ui.currency}</span>}
+                <span class="font-display text-6xl font-bold">{p.price ?? t.ui.custom}</span>
+                {p.price && <span class="text-lg font-semibold text-ink-500">{t.ui.million}</span>}
+              </p>
+              <ul class="mt-6 flex-1 space-y-3 text-[15px]">
+                {p.features.map((f) => (
+                  <li class="flex gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-brand-500" />{f}</li>
+                ))}
+              </ul>
+              <a
+                href={waLink(t.wa.pkg(p.name))}
+                target="_blank" rel="noopener"
+                class:list={['btn mt-8 w-full', p.featured ? 'btn-primary' : 'btn-dark']}
+              >{p.price ? `${t.ui.choose} ${p.name}` : t.ui.requestQuote}</a>
+            </div>
+          ))}
+        </div>
+        <p class="reveal mx-auto mt-8 max-w-3xl text-center text-sm text-ink-500">* {t.pricingNote}</p>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONI ============ -->
+    <section id="testimoni" class="py-20 lg:py-28">
+      <div class="container-x">
+        <div class="reveal max-w-2xl">
+          <p class="kicker">{t.ui.testiKicker}</p>
+          <h2 class="h-section mt-4">{t.ui.testiTitle}</h2>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-12">
+          {testimonials.map((x) => (
+            <figure class="reveal grid overflow-hidden border border-ink-900/10 bg-white sm:grid-cols-5 lg:col-span-8">
+              <div class="relative sm:col-span-2">
+                <img src={x.image} alt={x.imageAlt} width={x.width} height={x.height} loading="lazy" class="h-full max-h-[460px] w-full object-cover object-top sm:max-h-none" />
+                <span class="absolute bottom-0 left-0 bg-ink-900/85 px-3 py-1.5 text-xs text-white">{x.caption}</span>
+              </div>
+              <div class="flex flex-col p-7 sm:col-span-3 lg:p-9">
+                <Icon name="quote" class="h-10 w-10 text-brand-500" />
+                <blockquote class="mt-4 flex-1 text-lg leading-relaxed text-ink-900">“{x.quote}”</blockquote>
+                <figcaption class="mt-6 border-t border-ink-900/10 pt-5">
+                  <p class="font-display text-2xl font-bold text-ink-900 uppercase">{x.name}</p>
+                  <p class="text-sm text-ink-500">{x.role}</p>
+                </figcaption>
+              </div>
+            </figure>
+          ))}
+
+          <article class="reveal relative flex min-h-[420px] flex-col justify-end overflow-hidden bg-ink-900 text-white lg:col-span-4">
+            <img src={fieldUpdateImage} alt={t.fieldUpdate.imageAlt} width="586" height="825" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/50 to-transparent"></div>
+            <div class="relative p-7">
+              <span class="bg-brand-500 px-2.5 py-1 text-xs font-semibold tracking-wider uppercase">{t.ui.fieldBadge}</span>
+              <h3 class="mt-4 text-3xl font-bold uppercase">{t.fieldUpdate.title}</h3>
+              <p class="mt-1 flex items-center gap-1.5 text-sm text-white/75"><Icon name="pin" class="h-4 w-4 text-brand-400" />{t.fieldUpdate.location}</p>
+              <p class="mt-3 text-[15px] leading-relaxed text-white/80">{t.fieldUpdate.desc}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TIM ============ -->
+    <section class="bg-paper py-20 lg:py-24">
+      <div class="container-x grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="reveal lg:col-span-5">
+          <p class="kicker">{t.ui.teamKicker}</p>
+          <h2 class="h-section mt-4">{t.ui.teamTitle}</h2>
+          <p class="mt-5 leading-relaxed text-ink-500">{t.ui.teamDesc}</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-3 lg:col-span-7">
+          {team.map((m, i) => (
+            <div class="reveal border-t-4 border-brand-500 bg-white p-6" style={`transition-delay:${i * 70}ms`}>
+              <div class="flex h-16 w-16 items-center justify-center bg-ink-900 font-display text-2xl font-bold text-brand-500">{initials(m.name)}</div>
+              <h3 class="mt-5 text-xl leading-tight font-bold text-ink-900">{m.name}</h3>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="py-20 lg:py-28">
+      <div class="container-x grid gap-12 lg:grid-cols-12">
+        <div class="reveal lg:col-span-4">
+          <p class="kicker">{t.ui.faqKicker}</p>
+          <h2 class="h-section mt-4">{t.ui.faqTitle}</h2>
+          <p class="mt-4 text-ink-500">{t.ui.faqAsk} <a href={waLink(wa)} target="_blank" rel="noopener" class="font-semibold text-brand-600 underline underline-offset-4">{t.ui.faqAskLink}</a></p>
+        </div>
+        <div class="divide-y divide-ink-900/10 border-y border-ink-900/10 lg:col-span-8">
+          {t.faqs.map((f, i) => (
+            <details class="reveal group" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold text-ink-900">
+                {f.q}
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center border border-ink-900/15 transition group-open:rotate-45 group-open:border-brand-500 group-open:bg-brand-500 group-open:text-white">
+                  <Icon name="plus" class="h-4 w-4" />
+                </span>
+              </summary>
+              <p class="pb-6 leading-relaxed text-ink-500">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="relative isolate overflow-hidden bg-ink-950 py-20 text-white lg:py-24">
+      <img src="/images/cta.webp" alt="" width="2000" height="875" loading="lazy" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 via-ink-950/80 to-brand-700/60"></div>
+      <div class="container-x flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="font-display text-4xl leading-[1.02] font-bold uppercase sm:text-5xl">{t.ui.ctaTitle}</h2>
+          <p class="mt-4 text-lg text-white/75">{t.ui.ctaDesc}</p>
+        </div>
+        <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <a href={waLink(wa)} target="_blank" rel="noopener" class="btn btn-primary"><Icon name="whatsapp" class="h-5 w-5" /> {t.ui.ctaWa}</a>
+          <a href={`mailto:${company.email}`} class="btn btn-outline-light"><Icon name="mail" class="h-5 w-5" /> {t.ui.ctaEmail}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+
+  <!-- Tombol WhatsApp melayang -->
+  <a
+    href={waLink(wa)} target="_blank" rel="noopener" aria-label="WhatsApp"
+    class="fixed right-5 bottom-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/25 transition hover:scale-105"
+  >
+    <Icon name="whatsapp" class="h-7 w-7" />
+  </a>
+</Layout>

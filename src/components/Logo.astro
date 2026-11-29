@@ -5,11 +5,12 @@
 interface Props {
   dark?: boolean;
   class?: string;
+  href?: string;
 }
-const { dark = false, class: cls = 'h-11 sm:h-14' } = Astro.props;
+const { dark = false, class: cls = 'h-11 sm:h-14', href = '/' } = Astro.props;
 const src = dark ? '/brand/logo.png' : '/brand/logo-light.png';
 ---
 
-<a href="/" class="inline-flex shrink-0 items-center" aria-label="Jack Structure — kembali ke beranda">
+<a href={href} class="inline-flex shrink-0 items-center" aria-label="Jack Structure">
   <img src={src} alt="Jack Structure" width="617" height="160" class={`${cls} w-auto`} />
 </a>

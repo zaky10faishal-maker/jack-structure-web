@@ -2,13 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Halaman tidak ditemukan — Jack Structure">
+<Layout title="404 — Jack Structure">
   <main class="flex min-h-screen items-center justify-center bg-ink-950 px-4 text-center text-white">
     <div>
       <p class="font-display text-8xl font-bold text-brand-500">404</p>
       <h1 class="mt-4 text-4xl font-bold uppercase sm:text-5xl">Halaman tidak ditemukan</h1>
-      <p class="mt-4 text-white/70">Halaman yang Anda cari mungkin sudah dipindahkan atau tidak tersedia.</p>
-      <a href="/" class="btn btn-primary mt-8">Kembali ke beranda</a>
+      <p class="mt-3 text-white/70">Page not found · 页面未找到</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn btn-primary">Beranda</a>
+        <a href="/en/" class="btn btn-outline-light">Home</a>
+        <a href="/zh/" class="btn btn-outline-light">首页</a>
+      </div>
     </div>
   </main>
 </Layout>
