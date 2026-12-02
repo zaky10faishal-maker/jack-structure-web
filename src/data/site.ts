@@ -23,7 +23,7 @@ export const navHrefs = ['#tentang', '#layanan', '#portofolio', '#harga', '#test
 
 export const statValues: { value?: number; text?: string; suffix?: string }[] = [
   { value: 3 },
-  { value: 6, suffix: '+' },
+  { value: 8, suffix: '+' },
   { text: '2×' },
   { text: 'SNI' },
 ];
