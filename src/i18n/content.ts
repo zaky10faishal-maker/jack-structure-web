@@ -29,8 +29,8 @@ const id = {
     aboutTitle: 'Mitra perencanaan struktur yang bisa Anda andalkan',
     aboutDesc:
       'Jack Structure membantu pemilik bangunan, developer, dan kontraktor memastikan bangunannya aman tanpa boros material. Mulai dari rumah tinggal dan kos hingga pabrik dan atap baja bentang lebar, setiap perhitungan dikerjakan oleh engineer teknik sipil dan mengacu pada standar SNI terbaru.',
-    aboutBadge: 'Engineer Jack Structure',
-    aboutImgAlt: 'Muhammad Zaky Faishal, S.T., engineer Jack Structure',
+    aboutBadge: 'Acuan setiap perhitungan',
+    aboutImgAlt: 'Engineer meninjau gambar kerja di lokasi proyek',
     aboutBtn: 'Diskusikan Proyek Anda',
     servicesKicker: 'Layanan Kami',
     servicesTitle: 'Dari pondasi sampai atap, semua kami hitung',
@@ -169,8 +169,8 @@ const en: Content = {
     aboutTitle: 'A structural design partner you can rely on',
     aboutDesc:
       'Jack Structure helps building owners, developers, and contractors make sure their buildings are safe without wasting material. From houses and boarding houses to factories and long-span steel roofs, every calculation is carried out by civil engineers and follows the latest Indonesian National Standards (SNI).',
-    aboutBadge: 'Engineer at Jack Structure',
-    aboutImgAlt: 'Muhammad Zaky Faishal, S.T., engineer at Jack Structure',
+    aboutBadge: 'The basis of every calculation',
+    aboutImgAlt: 'Engineers reviewing construction drawings on site',
     aboutBtn: 'Discuss Your Project',
     servicesKicker: 'Our Services',
     servicesTitle: 'From foundation to roof, we calculate it all',
@@ -306,8 +306,8 @@ const zh: Content = {
     aboutTitle: '值得信赖的结构设计合作伙伴',
     aboutDesc:
       'Jack Structure 帮助业主、开发商和承包商确保建筑安全，同时避免材料浪费。从住宅、出租公寓到工厂和大跨度钢结构屋顶，每一项计算均由土木工程师完成，并遵循最新的印度尼西亚国家标准（SNI）。',
-    aboutBadge: 'Jack Structure 工程师',
-    aboutImgAlt: 'Jack Structure 工程师 Muhammad Zaky Faishal, S.T.',
+    aboutBadge: '每项计算的依据',
+    aboutImgAlt: '工程师在现场审阅施工图',
     aboutBtn: '咨询您的项目',
     servicesKicker: '我们的服务',
     servicesTitle: '从基础到屋顶，全部为您计算',
