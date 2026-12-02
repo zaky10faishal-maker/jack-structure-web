@@ -55,8 +55,8 @@ export const projectImages = [
   '/images/portfolio/padel-roof.webp',
 ];
 
-export const team = [
-  { name: 'Muhammad Zaky Faishal, S.T.' },
+export const team: { name: string; photo?: string }[] = [
+  { name: 'Muhammad Zaky Faishal, S.T.', photo: '/images/tim/zaky.webp' },
   { name: 'Rifki Alfirahman, S.T., M.Eng.' },
   { name: 'Yosa Rafi Takabeya, S.T.' },
 ];
