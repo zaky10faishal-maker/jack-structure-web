@@ -116,6 +116,9 @@ const id = {
     { title: 'Hanggar Padel Court', category: 'Baja', location: 'Jakarta Selatan' },
     { title: 'Atap Baja Padel Court', category: 'Baja', location: 'Jakarta Selatan' },
     { title: 'Padel Court Roof', category: 'Baja', location: 'Jakarta Selatan' },
+    { title: 'Factory', category: 'Industri', location: 'Bandung' },
+    { title: 'Pipe Bridge', category: 'Baja', location: '' },
+    { title: 'Masjid', category: 'Rumah Ibadah', location: 'Jawa Tengah' },
   ],
   projectAlt: 'Model analisis struktur',
   testimonials: [
@@ -138,7 +141,7 @@ const id = {
     { q: 'Apakah harga paket sudah termasuk SKK dan RAB?', a: 'Belum. Paket Basic dan Professional belum termasuk SKK (tanda tangan tenaga ahli) dan RAB. Jika membutuhkan SKK, harga akan disesuaikan (custom) dengan proyek Anda.' },
     { q: 'Berapa kali revisi yang didapat?', a: 'Setiap paket mendapatkan 2× revisi minor. Perubahan besar pada desain arsitektur akan dibahas terlebih dahulu bersama Anda.' },
     { q: 'Apakah dokumen bisa dipakai untuk pengajuan PBG?', a: 'Laporan perhitungan dan gambar kerja dapat digunakan sebagai dokumen pendukung pengajuan PBG. Untuk kebutuhan tanda tangan tenaga ahli (SKK), silakan hubungi kami untuk harga custom.' },
-    { q: 'Apakah melayani proyek di luar kota?', a: 'Ya. Kami telah menangani proyek di Jakarta Selatan, Bogor, Tangerang, Banten, Purwakarta, Sleman, hingga Kartosuro. Konsultasi dan koordinasi dilakukan secara online via WhatsApp atau email.' },
+    { q: 'Apakah melayani proyek di luar kota?', a: 'Ya. Kami telah menangani proyek di Jakarta Selatan, Bogor, Bandung, Tangerang, Banten, Purwakarta, Sleman, hingga Kartosuro. Konsultasi dan koordinasi dilakukan secara online via WhatsApp atau email.' },
   ],
 };
 
@@ -256,6 +259,9 @@ const en: Content = {
     { title: 'Padel Court Hangar', category: 'Steel', location: 'South Jakarta' },
     { title: 'Padel Court Steel Roof', category: 'Steel', location: 'South Jakarta' },
     { title: 'Padel Court Roof', category: 'Steel', location: 'South Jakarta' },
+    { title: 'Factory', category: 'Industrial', location: 'Bandung' },
+    { title: 'Pipe Bridge', category: 'Steel', location: '' },
+    { title: 'Mosque', category: 'Religious', location: 'Central Java' },
   ],
   projectAlt: 'Structural analysis model',
   testimonials: [
@@ -278,7 +284,7 @@ const en: Content = {
     { q: 'Do the package prices include SKK and RAB?', a: 'No. The Basic and Professional packages do not include SKK (certified expert signature) or RAB (cost estimate). If you need SKK, the price will be tailored to your project.' },
     { q: 'How many revisions are included?', a: 'Every package includes 2 minor revisions. Major changes to the architectural design will be discussed with you first.' },
     { q: 'Can the documents be used for a building permit (PBG)?', a: 'Our calculation reports and construction drawings can be used as supporting documents for a PBG application. For a certified expert signature (SKK), please contact us for a custom price.' },
-    { q: 'Do you take on projects outside your city?', a: 'Yes. We have handled projects in South Jakarta, Bogor, Tangerang, Banten, Purwakarta, Sleman, and Kartosuro. Consultation and coordination are done online via WhatsApp or email.' },
+    { q: 'Do you take on projects outside your city?', a: 'Yes. We have handled projects in South Jakarta, Bogor, Bandung, Tangerang, Banten, Purwakarta, Sleman, and Kartosuro. Consultation and coordination are done online via WhatsApp or email.' },
   ],
 };
 
@@ -393,6 +399,9 @@ const zh: Content = {
     { title: 'Padel 网球场机库', category: '钢结构', location: '南雅加达' },
     { title: 'Padel 网球场钢屋顶', category: '钢结构', location: '南雅加达' },
     { title: 'Padel 网球场屋顶', category: '钢结构', location: '南雅加达' },
+    { title: '工厂', category: '工业', location: 'Bandung' },
+    { title: '管桥', category: '钢结构', location: '' },
+    { title: '清真寺', category: '宗教建筑', location: '中爪哇' },
   ],
   projectAlt: '结构分析模型',
   testimonials: [
@@ -415,7 +424,7 @@ const zh: Content = {
     { q: '方案价格是否包含 SKK 和 RAB？', a: '不包含。Basic 和 Professional 方案不包含 SKK（注册工程师签章）和 RAB（工程预算）。如需 SKK，价格将根据项目定制。' },
     { q: '包含几次修改？', a: '每个方案均包含 2 次小修改。如建筑设计有较大变更，我们会先与您沟通。' },
     { q: '文件可以用于申请建筑许可（PBG）吗？', a: '我们的计算书和施工图可作为 PBG 申请的支持文件。如需注册工程师签章（SKK），请联系我们获取定制报价。' },
-    { q: '是否承接外地项目？', a: '是的。我们已在南雅加达、Bogor、Tangerang、Banten、Purwakarta、Sleman 和 Kartosuro 等地完成项目。咨询与协调均通过 WhatsApp 或邮件在线进行。' },
+    { q: '是否承接外地项目？', a: '是的。我们已在南雅加达、Bogor、Bandung、Tangerang、Banten、Purwakarta、Sleman 和 Kartosuro 等地完成项目。咨询与协调均通过 WhatsApp 或邮件在线进行。' },
   ],
 };
 

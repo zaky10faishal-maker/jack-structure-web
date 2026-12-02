@@ -53,6 +53,9 @@ export const projectImages = [
   '/images/portfolio/hanggar-padel.webp',
   '/images/portfolio/padel-atap.webp',
   '/images/portfolio/padel-roof.webp',
+  '/images/portfolio/factory-bandung.webp',
+  '/images/portfolio/pipe-bridge.webp',
+  '/images/portfolio/masjid-jateng.webp',
 ];
 
 export const team = [
