@@ -22,7 +22,7 @@ export const waLink = (text: string, number = company.whatsapp) =>
 export const navHrefs = ['#tentang', '#layanan', '#portofolio', '#harga', '#testimoni', '#faq'];
 
 export const statValues: { value?: number; text?: string; suffix?: string }[] = [
-  { value: 3 },
+  { value: 4 },
   { value: 8, suffix: '+' },
   { text: '2×' },
   { text: 'SNI' },
@@ -62,6 +62,7 @@ export const team = [
   { name: 'Muhammad Zaky Faishal, S.T.' },
   { name: 'Rifki Alfirahman, S.T., M.Eng.' },
   { name: 'Yosa Rafi Takabeya, S.T.' },
+  { name: 'Pradhitya Eka Pratama, S.T.' },
 ];
 
 export const testimonialImages = [{ image: '/images/testimoni/paul.webp', width: 904, height: 1075, name: 'Bapak Paul' }];
