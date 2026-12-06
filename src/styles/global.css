@@ -61,6 +61,18 @@ h1, h2, h3, .font-display {
   .btn-outline-light {
     @apply border border-white/40 text-white hover:border-white hover:bg-white hover:text-ink-900;
   }
+  .porto-chip {
+    @apply inline-flex items-center gap-2 rounded-[3px] border border-ink-900/15 bg-white px-4 py-2.5 text-sm font-semibold tracking-wide text-ink-900 uppercase transition hover:border-brand-500;
+  }
+  .porto-chip span {
+    @apply text-xs text-ink-500;
+  }
+  .porto-chip[aria-pressed='true'] {
+    @apply border-brand-500 bg-brand-500 text-white;
+  }
+  .porto-chip[aria-pressed='true'] span {
+    @apply text-white/80;
+  }
   .btn-dark {
     @apply bg-ink-900 text-white hover:bg-ink-700;
   }

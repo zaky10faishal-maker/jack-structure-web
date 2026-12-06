@@ -5,10 +5,11 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Icon from './Icon.astro';
 import {
-  company, waLink, statValues, serviceMeta, pricingMeta, projectImages,
+  company, waLink, statValues, serviceMeta, pricingMeta,
   team, testimonialImages, fieldUpdateImage,
 } from '../data/site';
 import { content } from '../i18n/content';
+import { projects as allProjects, projectCats } from '../data/projects';
 import type { Lang } from '../i18n/config';
 
 interface Props {
@@ -24,7 +25,9 @@ const pricing = t.pricing.map((p, i) => {
   const m = pricingMeta[i];
   return { ...p, featured: m.featured, price: m.price ? (lang === 'en' ? m.priceEn : lang === 'zh' ? m.priceZh : m.price) : null };
 });
-const projects = t.projects.map((p, i) => ({ ...p, image: projectImages[i] }));
+const projects = allProjects.map((p) => ({ cat: p.cat, image: p.image, title: p.title[lang], location: p.location[lang], category: t.ui.portfolioCats[p.cat] }));
+const INITIAL = 8; // jumlah proyek yang tampil sebelum tombol "Lihat semua"
+const catCount = (c: string) => projects.filter((p) => p.cat === c).length;
 const testimonials = t.testimonials.map((x, i) => ({ ...x, ...testimonialImages[i] }));
 
 const initials = (n: string) =>
@@ -149,11 +152,19 @@ const initials = (n: string) =>
           <a href={company.instagram} target="_blank" rel="noopener" class="btn btn-dark self-start sm:self-auto"><Icon name="instagram" class="h-5 w-5" /> {t.ui.portfolioBtn}</a>
         </div>
 
-        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Filter kategori -->
+        <div class="mt-10 flex flex-wrap gap-2" role="group" aria-label={t.ui.portfolioKicker} id="porto-filter">
+          <button type="button" data-filter="all" aria-pressed="true" class="porto-chip">{t.ui.portfolioAll} <span>{projects.length}</span></button>
+          {projectCats.map((c) => (
+            <button type="button" data-filter={c} aria-pressed="false" class="porto-chip">{t.ui.portfolioCats[c]} <span>{catCount(c)}</span></button>
+          ))}
+        </div>
+
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" id="porto-grid">
           {projects.map((p, i) => (
-            <article class="reveal group overflow-hidden border border-ink-900/10 bg-white transition hover:-translate-y-1 hover:shadow-xl" style={`transition-delay:${(i % 4) * 60}ms`}>
+            <article data-cat={p.cat} data-extra={i >= INITIAL ? '' : undefined} class:list={['porto-item group overflow-hidden border border-ink-900/10 bg-white transition hover:-translate-y-1 hover:shadow-xl', i >= INITIAL && 'hidden']}>
               <div class="relative overflow-hidden bg-[#faf7f1]">
-                <img src={p.image} alt={`${t.projectAlt} ${p.title}${p.location ? ' ' + p.location : ''}`} width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-contain transition duration-500 group-hover:scale-105" />
+                <img src={p.image} alt={`${t.projectAlt} ${p.title}${p.location ? ' ' + p.location : ''}`} width="1000" height="600" loading="lazy" class="aspect-[4/3] w-full object-contain transition duration-500 group-hover:scale-105" />
                 <span class="absolute top-3 left-3 bg-brand-500 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-white uppercase">{p.category}</span>
               </div>
               <div class="border-t border-ink-900/10 p-5">
@@ -163,6 +174,10 @@ const initials = (n: string) =>
               </div>
             </article>
           ))}
+        </div>
+
+        <div class="mt-10 text-center">
+          <button type="button" id="porto-more" class="btn btn-dark">{t.ui.portfolioMore} ({projects.length})</button>
         </div>
       </div>
     </section>
@@ -337,3 +352,23 @@ const initials = (n: string) =>
     <Icon name="whatsapp" class="h-7 w-7" />
   </a>
 </Layout>
+
+<script>
+  // Filter kategori & tombol "Lihat semua" portofolio
+  const chips = document.querySelectorAll<HTMLButtonElement>('#porto-filter [data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('#porto-grid .porto-item');
+  const more = document.getElementById('porto-more');
+  let expanded = false;
+  let current = 'all';
+  const render = () => {
+    items.forEach((el) => {
+      const match = current === 'all' || el.dataset.cat === current;
+      const collapsed = current === 'all' && !expanded && el.dataset.extra !== undefined;
+      el.classList.toggle('hidden', !match || collapsed);
+    });
+    more?.classList.toggle('hidden', current !== 'all' || expanded);
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === current)));
+  };
+  chips.forEach((c) => c.addEventListener('click', () => { current = c.dataset.filter ?? 'all'; render(); }));
+  more?.addEventListener('click', () => { expanded = true; render(); });
+</script>
