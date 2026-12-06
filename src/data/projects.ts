@@ -29,7 +29,6 @@ export const projects: { cat: ProjectCat; image: string; title: Record<Lang, str
   { cat: 'hunian', image: '/images/portfolio/rumah-temanggung-hd.webp', title: { id: 'Rumah Tinggal', en: 'Residential House', zh: '住宅' }, location: { id: 'Temanggung', en: 'Temanggung', zh: 'Temanggung' } },
   { cat: 'industri', image: '/images/portfolio/factory-tangerang-hd.webp', title: { id: 'Factory', en: 'Factory', zh: '工厂' }, location: { id: 'Tangerang', en: 'Tangerang', zh: 'Tangerang' } },
   { cat: 'hunian', image: '/images/portfolio/kos-majalengka-hd.webp', title: { id: 'Kos', en: 'Boarding House', zh: '出租公寓' }, location: { id: 'Majalengka', en: 'Majalengka', zh: 'Majalengka' } },
-  { cat: 'baja', image: '/images/portfolio/padel-court-hd.webp', title: { id: 'Padel Court', en: 'Padel Court', zh: 'Padel 网球场' }, location: { id: '', en: '', zh: '' } },
   { cat: 'hunian', image: '/images/portfolio/rumah-bantul-hd.webp', title: { id: 'Rumah Tinggal', en: 'Residential House', zh: '住宅' }, location: { id: 'Bantul', en: 'Bantul', zh: 'Bantul' } },
   { cat: 'hunian', image: '/images/portfolio/kos-surakarta-hd.webp', title: { id: 'Kos', en: 'Boarding House', zh: '出租公寓' }, location: { id: 'Surakarta', en: 'Surakarta', zh: 'Surakarta' } },
   { cat: 'industri', image: '/images/portfolio/factory-purwakarta-2-hd.webp', title: { id: 'Factory', en: 'Factory', zh: '工厂' }, location: { id: 'Purwakarta', en: 'Purwakarta', zh: 'Purwakarta' } },
