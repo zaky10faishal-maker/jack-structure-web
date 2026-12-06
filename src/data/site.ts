@@ -45,17 +45,18 @@ export const pricingMeta = [
 
 // Hasil pemodelan dari proyek asli (sumber: feed Instagram @jasastruktur.str).
 export const projectImages = [
-  '/images/portfolio/rumah-bogor.webp',
-  '/images/portfolio/kos-sleman.webp',
-  '/images/portfolio/factory-banten.webp',
-  '/images/portfolio/factory-purwakarta.webp',
-  '/images/portfolio/factory-tangerang.webp',
-  '/images/portfolio/hanggar-padel.webp',
-  '/images/portfolio/padel-atap.webp',
-  '/images/portfolio/padel-roof.webp',
-  '/images/portfolio/factory-bandung.webp',
-  '/images/portfolio/pipe-bridge.webp',
-  '/images/portfolio/masjid-jateng.webp',
+  '/images/portfolio/rumah-bogor-hd.webp',
+  '/images/portfolio/kos-sleman-hd.webp',
+  '/images/portfolio/factory-banten-hd.webp',
+  '/images/portfolio/factory-purwakarta-hd.webp',
+  '/images/portfolio/factory-tangerang-hd.webp',
+  '/images/portfolio/hanggar-padel-hd.webp',
+  '/images/portfolio/padel-atap-hd.webp',
+  '/images/portfolio/padel-roof-hd.webp',
+  '/images/portfolio/factory-bandung-hd.webp',
+  '/images/portfolio/pipe-bridge-hd.webp',
+  '/images/portfolio/masjid-jateng-hd.webp',
+  '/images/portfolio/padel-court-hd.webp',
 ];
 
 export const team = [

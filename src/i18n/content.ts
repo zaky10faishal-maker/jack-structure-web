@@ -119,6 +119,7 @@ const id = {
     { title: 'Factory', category: 'Industri', location: 'Bandung' },
     { title: 'Pipe Bridge', category: 'Baja', location: 'Tangerang Selatan' },
     { title: 'Masjid', category: 'Rumah Ibadah', location: 'Jawa Tengah' },
+    { title: 'Padel Court', category: 'Baja', location: '' },
   ],
   projectAlt: 'Model analisis struktur',
   testimonials: [
@@ -262,6 +263,7 @@ const en: Content = {
     { title: 'Factory', category: 'Industrial', location: 'Bandung' },
     { title: 'Pipe Bridge', category: 'Steel', location: 'South Tangerang' },
     { title: 'Mosque', category: 'Religious', location: 'Central Java' },
+    { title: 'Padel Court', category: 'Steel', location: '' },
   ],
   projectAlt: 'Structural analysis model',
   testimonials: [
@@ -402,6 +404,7 @@ const zh: Content = {
     { title: '工厂', category: '工业', location: 'Bandung' },
     { title: '管桥', category: '钢结构', location: '南丹格朗' },
     { title: '清真寺', category: '宗教建筑', location: '中爪哇' },
+    { title: 'Padel 网球场', category: '钢结构', location: '' },
   ],
   projectAlt: '结构分析模型',
   testimonials: [
